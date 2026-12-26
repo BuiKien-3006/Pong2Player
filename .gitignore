@@ -1,0 +1,39 @@
+# Vivado generated caches, simulation waveforms, hardware manager state & temporary files
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg
+*.dcp
+*.rpx
+*.vdi
+*.rst
+*.xml
+*.tcl
+*.bat
+*.sh
+*.js
+*.txt
+*.prj
+*.ini
+
+Pong2Player.cache/
+Pong2Player.hw/
+Pong2Player.ip_user_files/
+Pong2Player.sim/
+Pong2Player.srcs/utils_1/
+.Xil/
+
+# Ignore build runs by default, then explicitly keep bitstream and key summary reports
+Pong2Player.runs/*
+!Pong2Player.runs/impl_1/
+Pong2Player.runs/impl_1/*
+!Pong2Player.runs/impl_1/pong_top.bit
+!Pong2Player.runs/impl_1/pong_top_timing_summary_routed.rpt
+!Pong2Player.runs/impl_1/pong_top_utilization_placed.rpt
+!Pong2Player.runs/impl_1/pong_top_drc_routed.rpt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
