@@ -1,4 +1,5 @@
-# Vivado generated caches, simulation waveforms, hardware manager state & temporary files
+# Vivado local project & build outputs (recreate via scripts/build_project.tcl)
+*.xpr
 *.jou
 *.log
 *.str
@@ -10,29 +11,26 @@
 *.vdi
 *.rst
 *.xml
-*.tcl
 *.bat
 *.sh
 *.js
 *.txt
 *.prj
 *.ini
+*.zip
 
 Pong2Player.cache/
 Pong2Player.hw/
 Pong2Player.ip_user_files/
+Pong2Player.runs/
 Pong2Player.sim/
 Pong2Player.srcs/utils_1/
+vivado_build/
 .Xil/
 
-# Ignore build runs by default, then explicitly keep bitstream and key summary reports
-Pong2Player.runs/*
-!Pong2Player.runs/impl_1/
-Pong2Player.runs/impl_1/*
-!Pong2Player.runs/impl_1/pong_top.bit
-!Pong2Player.runs/impl_1/pong_top_timing_summary_routed.rpt
-!Pong2Player.runs/impl_1/pong_top_utilization_placed.rpt
-!Pong2Player.runs/impl_1/pong_top_drc_routed.rpt
+# Local LaTeX working directories (report PDF & main.tex are kept in "báo cáo Latex_PDF/")
+report_latex/
+report_latex_full/
 
 # OS & editor files
 .DS_Store

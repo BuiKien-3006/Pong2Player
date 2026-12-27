@@ -1,0 +1,1190 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Ma hoa va tieng Viet (tuong thich chuan pdfLaTeX tren Overleaf) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{tgtermes} % Font Times co day du dau tieng Viet chuan T5
+
+% --- Can le va bo cuc trang ---
+\usepackage[top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parindent}{0.75cm}
+\setlength{\parskip}{3.5pt}
+\emergencystretch=1.5em
+
+% --- Toan hoc, hinh anh, bang bieu, tieu de, ma nguon ---
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{upquote}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+
+% --- Bang mau hoc thuat ---
+\definecolor{hvred}{RGB}{180,20,20}
+\definecolor{hvblue}{RGB}{15,65,135}
+\definecolor{tblhead}{RGB}{217,226,243}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codegreen}{RGB}{0,128,0}
+\definecolor{codegray}{RGB}{110,110,110}
+\definecolor{codepurple}{RGB}{130,20,140}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=hvblue,
+    citecolor=hvblue
+}
+
+% --- Dinh dang Header & Footer theo dung mau ---
+\pagestyle{fancy}
+\setlength{\headheight}{28pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!85}Báo cáo Thực tập cơ sở 2}
+\fancyhead[R]{\small\color{black!85}\begin{tabular}[b]{@{}r@{}}Học viện Kỹ Thuật Mật mã\\Thực Tập cơ sở 2\end{tabular}}
+\fancyfoot[L]{\small Bùi Trung Kiên -- DT070228}
+\fancyfoot[R]{\small Trang \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Danh so theo chuong (1.1, 2.1, 3.1) ---
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
+\numberwithin{algorithm}{section}
+\AtBeginDocument{\numberwithin{lstlisting}{section}}
+
+% --- Viet hoa ten danh muc chuan ---
+\addto\captionsvietnamese{%
+    \renewcommand{\contentsname}{Mục lục}%
+    \renewcommand{\listfigurename}{Danh mục hình ảnh}%
+    \renewcommand{\listtablename}{Danh mục bảng}%
+    \renewcommand{\refname}{Tài liệu tham khảo}%
+}
+\renewcommand{\listalgorithmname}{Danh mục thuật toán}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\floatname{algorithm}{Thuật toán}
+
+% --- Danh muc cong thuc tu dong (khong xung dot titlesec/babel) ---
+\makeatletter
+\newcommand{\listofmyequations}{%
+    \section*{Danh mục công thức}%
+    \@starttoc{equ}%
+}
+\newcommand{\l@myequation}{\@dottedtocline{1}{0em}{2.3em}}
+\makeatother
+\newcommand{\eqentry}[1]{\addcontentsline{equ}{myequation}{\protect\numberline{\theequation}#1}}
+
+% --- Dinh dang tieu de chuong va muc ---
+\titleformat{\section}{\Large\bfseries\color{hvblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{black!90}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black!85}}{\thesubsubsection}{0.5em}{}
+
+% Lenh tao chuong moi dang "CHUONG X. ..." co trong Muc luc va tu dong sang trang
+\newcommand{\newchapter}[1]{%
+    \clearpage
+    \phantomsection
+    \refstepcounter{section}%
+    \section*{CHƯƠNG \thesection. #1}%
+    \addcontentsline{toc}{section}{CHƯƠNG \thesection. #1}%
+}
+
+% --- Dinh dang khoi ma nguon (khong dung bold trong ttfamily de tranh canh bao T5/cmtt/b/n) ---
+\lstdefinestyle{vhdlstyle}{
+    language=VHDL,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\scriptsize\setstretch{0.90},
+    keywordstyle=\color{hvblue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codepurple},
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=6pt,
+    columns=fullflexible,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{gray!45},
+    captionpos=t,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+\lstdefinestyle{xdcstyle}{
+    language=Tcl,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\scriptsize\setstretch{0.90},
+    keywordstyle=\color{hvblue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codepurple},
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=6pt,
+    columns=fullflexible,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{gray!45},
+    captionpos=t,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+\lstdefinestyle{consolestyle}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    frame=single,
+    rulecolor=\color{gray!50},
+    columns=fullflexible,
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=6pt,
+    belowskip=8pt
+}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG BIA (CO KHUNG HOA VAN THEO MAU YEU CAU)
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \AddToShipoutPictureBG*{%
+        \AtPageLowerLeft{\put(\LenToUnit{2.1cm},\LenToUnit{0.85cm}){%
+            \includegraphics[width=17.3cm,height=28.0cm]{images/bia_khung.png}%
+        }}%
+    }
+    \singlespacing
+    \setlength{\parindent}{0pt}
+    \centering
+    \vspace*{0.2cm}
+    {\bfseries\fontsize{14}{18}\selectfont HỌC VIỆN KỸ THUẬT MẬT MÃ\par}
+    \vspace{4pt}
+    {\bfseries\fontsize{14}{18}\selectfont KHOA ĐIỆN TỬ -- VI MẠCH\par}
+    \vspace{4pt}
+    {\bfseries\fontsize{14}{18}\selectfont ----$\square\square$----\par}
+    \vspace{1.0cm}
+    \includegraphics[width=5.0cm, keepaspectratio]{images/logo_kma.png}\par
+    \vspace{1.4cm}
+    {\bfseries\fontsize{16}{20}\selectfont BÁO CÁO ĐỀ TÀI CUỐI HỌC PHẦN\par}
+    \vspace{0.9cm}
+    {\bfseries\fontsize{17}{23}\selectfont THIẾT KẾ TRÒ CHƠI PONG 2 NGƯỜI CHƠI\\HIỂN THỊ QUA GIAO TIẾP VGA TRÊN ARTY A7-35T\par}
+    \vspace{0.9cm}
+    {\bfseries\fontsize{16}{20}\selectfont HỌC PHẦN: THỰC TẬP CƠ SỞ 2\par}
+    \vspace{1.0cm}
+    \begin{tabular}{@{}p{5.8cm}p{5.8cm}@{}}
+        \textbf{Giảng viên hướng dẫn:} & \textbf{ThS. Nguyễn Thanh Ngọc} \\[6pt]
+        \textbf{Sinh viên thực hiện:}  & \textbf{Bùi Trung Kiên} \\[6pt]
+        \textbf{Mã sinh viên:}         & \textbf{DT070228} \\
+    \end{tabular}
+    \vfill
+    {\bfseries\fontsize{13}{17}\selectfont Hà Nội, 2026\par}
+    \vspace{0.9cm}
+\end{titlepage}
+
+% ==============================================================================
+% PHAN DAU: MUC LUC, DANH MUC HINH, BANG, CONG THUC, THUAT TOAN, LOI MO DAU
+% (DANH SO TRANG LIEN TUC 1, 2, 3...)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+\listofmyequations
+\vspace{0.8cm}
+\listofalgorithms
+\clearpage
+
+% --- LOI MO DAU ---
+\phantomsection
+\addcontentsline{toc}{section}{Lời mở đầu}
+\begin{center}
+    {\Large\bfseries Lời mở đầu}
+\end{center}
+\vspace{0.4cm}
+
+\noindent Trong quá trình thực hiện học phần Thực tập cơ sở 2 với đề tài ``VGA Game -- Pong 2 người'', em đã có cơ hội hệ thống hóa kiến thức về thiết kế số trên FPGA, từ việc tìm hiểu lý thuyết, mô tả phần cứng bằng VHDL cho đến tối ưu hóa định thời, triển khai và kiểm chứng trên phần cứng thực tế. Để hoàn thành báo cáo và sản phẩm đúng tiến độ, bên cạnh sự nỗ lực của bản thân, em xin gửi lời cảm ơn chân thành tới Học viện Kỹ thuật Mật mã cùng toàn thể quý thầy cô Khoa Điện tử -- Vi mạch đã tận tình giảng dạy và trang bị nền tảng kiến thức vững chắc cho em trong suốt thời gian học tập. Đặc biệt, em xin bày tỏ lòng biết ơn sâu sắc đến giảng viên hướng dẫn -- cô Nguyễn Thanh Ngọc đã luôn nhiệt tình định hướng, chỉ bảo và đóng góp nhiều ý kiến giúp em tháo gỡ khó khăn, hoàn thiện thiết kế cũng như nội dung báo cáo. Mặc dù đã cố gắng hết sức, song do thời gian và kinh nghiệm thực tế còn hạn chế, báo cáo khó tránh khỏi những thiếu sót nhất định; em rất mong nhận được sự cảm thông và những nhận xét, góp ý từ cô để có thể tiếp tục cải thiện và phát triển đề tài tốt hơn trong thời gian tới. Toàn bộ mã nguồn được lưu trữ tại \url{https://github.com/BuiKien-3006/Pong2Player}.
+
+\vspace{0.8cm}
+\begin{flushright}
+    \textit{Hà Nội, ngày 27 tháng 12 năm 2026}
+\end{flushright}
+
+% ==============================================================================
+% CHUONG 1: CO SO LY THUYET VA CONG CU SU DUNG
+% ==============================================================================
+\newchapter{CƠ SỞ LÝ THUYẾT VÀ CÔNG CỤ SỬ DỤNG}
+
+Chương này trình bày nền tảng phần cứng, công cụ thiết kế và các kiến thức cơ sở phục vụ cho quá trình xây dựng trò chơi Pong 2 người trên FPGA, bao gồm kit phát triển Digilent Arty A7-35T, ngôn ngữ mô tả phần cứng VHDL trên môi trường AMD Vivado 2025.2, chuẩn hiển thị VGA $640 \times 480$ tại $60\text{ Hz}$ kết hợp module Pmod VGA, cùng các kỹ thuật đồng bộ hóa, Clock Enable và phân tích định thời tĩnh (STA).
+
+\subsection{Kit phát triển Arty A7-35T và FPGA Artix-7}
+Digilent Arty A7-35T~\cite{arty_rm} là bo mạch phát triển sử dụng chip FPGA Xilinx Artix-7 \texttt{xc7a35ticsg324-1L} (Speed grade \texttt{-1L}) thuộc dòng Xilinx 7-Series~\cite{ug474}, chế tạo trên tiến trình $28\text{ nm}$ hướng tới các hệ thống số tốc độ cao và tiêu thụ công suất tĩnh thấp. Bo mạch tích hợp bộ dao động thạch anh $100\text{ MHz}$, các nút nhấn, công tắc gạt, đèn LED, mạch nạp USB-JTAG và bốn cổng mở rộng Pmod.
+
+Đơn vị cấu trúc cơ bản bên trong chip Artix-7 là khối logic khả lập trình CLB (Configurable Logic Block), mỗi CLB gồm 2 Slice (\texttt{SLICEL} và \texttt{SLICEM}). Bên trong mỗi Slice bao gồm:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item 4 bộ tra cứu 6 ngõ vào (LUT6): Mỗi LUT6 thực hiện bất kỳ hàm logic tổ hợp 6 biến nào hoặc tách thành hai hàm 5 biến dùng chung ngõ vào.
+    \item 8 phần tử nhớ Flip-Flop (FDRE/FDSE): Hoạt động đồng bộ theo cạnh xung nhịp, hỗ trợ tín hiệu cho phép (Clock Enable) và đặt/xóa đồng bộ.
+    \item Chuỗi nhớ nhanh \texttt{CARRY4}: Phần cứng chuyên dụng giúp tăng tốc các phép cộng, trừ và so sánh số học đa bit cho các bộ đếm tọa độ và bộ xét va chạm.
+    \item Bộ đệm xung nhịp toàn cục (\texttt{BUFG}): Phân phối mạng xung nhịp chính \texttt{clk100} ($100\text{ MHz}$) đến toàn bộ Flip-Flop trên chip với độ lệch pha (clock skew) cực nhỏ.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\centering\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Loại tài nguyên} & \textbf{Số lượng khả dụng} & \textbf{Vai trò chính trong đề tài} \\
+        \hline
+        Slice LUTs (LUT6) & $20\,800$ & Mạch tổ hợp, so sánh tọa độ, giải mã đồ họa \\
+        \hline
+        Slice Registers (Flip-Flop) & $41\,600$ & Thanh ghi trạng thái, bộ đếm, pipeline 4 nhịp, đồng bộ 2-FF \\
+        \hline
+        Slices (\texttt{SLICEL}/\texttt{SLICEM}) & $8\,150$ & Đóng gói vật lý chứa LUT, FF và chuỗi \texttt{CARRY4} \\
+        \hline
+        Block RAM (BRAM 36Kb) & $50$ ($1\,800\text{ Kb}$) & Bộ nhớ khối (thiết kế kết xuất trực tiếp nên không cần dùng) \\
+        \hline
+        DSP48E1 Slices & $90$ & Bộ nhân-cộng tốc độ cao (không cần dùng) \\
+        \hline
+        BUFGCTRL & $32$ & Phân phối duy nhất một miền xung nhịp $100\text{ MHz}$ \\
+        \hline
+        Chân vào/ra (Bonded IOB) & $210$ & Giao tiếp chuẩn LVCMOS33 với công tắc và cổng Pmod \\
+        \hline
+    \end{tabularx}
+    \caption{Tài nguyên phần cứng khả dụng của chip Artix-7 \texttt{xc7a35ticsg324-1L}}
+    \label{tab:artix7}
+\end{table}
+
+\subsection{Ngôn ngữ VHDL và môi trường Vivado 2025.2}
+Trong thiết kế hệ thống số trên FPGA, cách tiếp cận thuần phần cứng bằng ngôn ngữ mô tả phần cứng (HDL) cho phép kiểm soát chặt chẽ từng chu kỳ xung nhịp, độ trễ xử lý, tài nguyên phần cứng và tần số hoạt động cực đại ($F_{\max}$). Toàn bộ thiết kế của đề tài được mô tả bằng ngôn ngữ VHDL (chuẩn VHDL-2008) theo phong cách đồng bộ: mọi phần tử nhớ đều kích theo sườn lên của xung nhịp chính $100\text{ MHz}$, sử dụng thư viện chuẩn \texttt{ieee.numeric\_std} cho các kiểu số học \texttt{unsigned}/\texttt{signed} có độ rộng bit rõ ràng, và không phụ thuộc bất kỳ lõi IP tạo sẵn nào.
+
+AMD Vivado 2025.2 là môi trường thiết kế toàn diện cho dòng FPGA 7-Series, đảm nhiệm trọn vẹn chuỗi quy trình: tạo project cho chip \texttt{xc7a35ticsg324-1L}, kiểm chứng hành vi qua trình mô phỏng tích hợp \texttt{xsim}, phân tích sơ đồ RTL (Elaborated Design), tổng hợp mạch (Synthesis), đặt và đi dây (Implementation), phân tích định thời tĩnh (STA), sinh tệp cấu hình bitstream (\texttt{.bit}) và nạp trực tiếp xuống bo mạch qua Hardware Manager. Bảng~\ref{tab:env} tóm tắt môi trường phát triển và các thành phần chính của đề tài.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabularx}{\textwidth}{|p{3.4cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \multicolumn{1}{|c|}{\textbf{Hạng mục}} & \multicolumn{1}{c|}{\textbf{Thông số và tài nguyên sử dụng}} \\
+        \hline
+        Bo mạch FPGA & Digilent Arty A7-35T, chip Artix-7 \texttt{xc7a35ticsg324-1L}, cấp nguồn và nạp qua cáp micro-USB \\
+        \hline
+        Module ngoại vi & Digilent Pmod VGA (DAC điện trở 12-bit RGB444), cắm đồng thời vào hai cổng mở rộng \texttt{JB} và \texttt{JC}; màn hình LCD hỗ trợ cổng VGA \\
+        \hline
+        Công cụ EDA & AMD Vivado 2025.2 (RTL Elaboration, Synthesis, Implementation, Static Timing Analysis, Vivado Simulator \texttt{xsim}) \\
+        \hline
+        Ngôn ngữ thiết kế & Thuần phần cứng VHDL (chuẩn VHDL-2008), không sử dụng IP có sẵn \\
+        \hline
+        Tệp mã nguồn RTL & \texttt{vga\_controller.vhd}, \texttt{pong\_game.vhd}, \texttt{pong\_top.vhd} \\
+        \hline
+        Tệp ràng buộc & \texttt{arty\_a7.xdc} (clock $100\text{ MHz}$, \texttt{SW0..SW2}, 14 chân Pmod VGA, \texttt{CFGBVS}) \\
+        \hline
+        Tệp mô phỏng & \texttt{tb\_vga\_controller.vhd}, \texttt{tb\_pong\_game.vhd} \\
+        \hline
+        Kho mã nguồn GitHub & \url{https://github.com/BuiKien-3006/Pong2Player}~\cite{repo} \\
+        \hline
+    \end{tabularx}
+    \caption{Tổng hợp môi trường phần cứng, phần mềm và cấu trúc tài nguyên của đề tài}
+    \label{tab:env}
+\end{table}
+
+\subsection{Chuẩn hiển thị VGA \texorpdfstring{640$\times$480}{640x480} tại 60 Hz}
+
+\subsubsection{Nguyên lý quét ảnh và đầu nối VGA DB15}
+Chuẩn VGA (Video Graphics Array)~\cite{vesa_dmt, pong_chu} là chuẩn truyền video tương tự hoạt động theo nguyên lý quét mành liên tục (progressive raster scan) từ trái sang phải trên từng dòng và từ trên xuống dưới qua toàn bộ khung hình. Giao tiếp VGA trên đầu nối 15 chân DB15 sử dụng 5 tín hiệu cốt lõi:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Ba kênh màu tương tự \texttt{RED} (chân 1), \texttt{GREEN} (chân 2) và \texttt{BLUE} (chân 3): Biên độ điện áp chuẩn nằm trong dải $0\text{ V}$ (tối hoàn toàn) đến $0{,}7\text{ V}$ (sáng cực đại) trên trở kháng tải $75\,\Omega$ của màn hình. Ngoài vùng hiển thị (khoảng trống đồng bộ gồm Front Porch, Sync Pulse và Back Porch), cả ba kênh màu bắt buộc phải kéo về $0\text{ V}$ (\texttt{video\_on = '0'}) để màn hình hiệu chuẩn mức đen chính xác.
+    \item Hai tín hiệu đồng bộ số mức TTL/LVCMOS33: \texttt{HSYNC} (chân 13, báo kết thúc một dòng ngang) và \texttt{VSYNC} (chân 14, báo kết thúc một khung hình). Ở chế độ VESA $640 \times 480$ tại $60\text{ Hz}$, cả hai xung đồng bộ có cực tính âm (tích cực mức thấp \texttt{'0'}). Các chân nối đất (5, 6, 7, 8, 10) đóng vai trò tham chiếu chung.
+\end{itemize}
+
+\subsubsection{Thông số thời gian}
+Chế độ chuẩn VESA $640 \times 480$ tại $60\text{ Hz}$ quy định tổng cộng $800$ điểm ảnh trên mỗi dòng ngang và $525$ dòng trên mỗi khung hình, được tổng hợp tại Bảng~\ref{tab:vga_std}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Giai đoạn quét VGA} & \textbf{Ngang (pixel)} & \textbf{Dọc (dòng)} & \textbf{Khoảng giá trị bộ đếm trong RTL} \\
+        \hline
+        Vùng hiển thị (Visible) & $640$ & $480$ & $h \in [0, 639]$, \; $v \in [0, 479]$ (\texttt{video\_on = '1'}) \\
+        \hline
+        Front Porch & $16$ & $10$ & $h \in [640, 655]$, \; $v \in [480, 489]$ \\
+        \hline
+        Sync Pulse (mức thấp) & $96$ & $2$ & $h \in [656, 751]$ (\texttt{hsync='0'}); \; $v \in [490, 491]$ (\texttt{vsync='0'}) \\
+        \hline
+        Back Porch & $48$ & $33$ & $h \in [752, 799]$, \; $v \in [492, 524]$ \\
+        \hline
+        Tổng chu kỳ (Total) & $800$ & $525$ & Tổng số điểm ảnh/khung: $800 \times 525 = 420\,000$ \\
+        \hline
+    \end{tabularx}
+    \caption{Thông số định thời chuẩn VESA VGA 640$\times$480 tại 60 Hz}
+    \label{tab:vga_std}
+\end{table}
+
+Chuẩn VESA quy định tần số xung điểm ảnh danh định là $25{,}175\text{ MHz}$ (cho tần số khung $59{,}94\text{ Hz}$). Trên kit Arty A7-35T có sẵn nguồn dao động $f_{\text{clk}} = 100\text{ MHz}$, phép chia chính xác cho $4$ tạo tần số điểm ảnh $25\text{ MHz}$ với các thông số quét xác định theo các công thức sau:
+\begin{equation}
+    f_{\text{pixel}} = \frac{f_{\text{clk}}}{4} = \frac{100\text{ MHz}}{4} = 25\text{ MHz} \quad (T_{\text{pixel}} = 40\text{ ns}) \label{eq:fpix} \eqentry{Tần số xung điểm ảnh}
+\end{equation}
+\begin{equation}
+    f_H = \frac{f_{\text{pixel}}}{H_{\text{TOTAL}}} = \frac{25\times 10^6}{800} = 31{,}25\text{ kHz} \quad (T_H = 32\,\mu\text{s}) \label{eq:fh} \eqentry{Tần số quét ngang}
+\end{equation}
+\begin{equation}
+    f_V = \frac{f_H}{V_{\text{TOTAL}}} = \frac{31\,250}{525} \approx 59{,}524\text{ Hz} \quad (T_V = 16{,}8\text{ ms}) \label{eq:fv} \eqentry{Tần số làm tươi khung hình}
+\end{equation}
+Sai lệch $0{,}7\%$ so với $59{,}94\text{ Hz}$ nằm hoàn toàn trong dải dung sai đồng bộ ($\pm 2\%$) mà mọi màn hình LCD VGA thông dụng chấp nhận ổn định.
+
+\subsubsection{Module mở rộng Digilent Pmod VGA}
+Do kit Arty A7-35T không tích hợp sẵn đầu nối VGA, thiết kế sử dụng module Digilent Pmod VGA~\cite{pmod_vga} cắm đồng thời vào hai cổng mở rộng \texttt{JB} và \texttt{JC}. Đầu nối \texttt{J1} (cắm vào \texttt{JB}) dẫn 4 bit màu Đỏ (\texttt{R0..R3} ở hàng trên) và 4 bit màu Xanh dương (\texttt{B0..B3} ở hàng dưới); đầu nối \texttt{J2} (cắm vào \texttt{JC}) dẫn 4 bit màu Xanh lá (\texttt{G0..G3} ở hàng trên) cùng hai tín hiệu đồng bộ \texttt{HS} và \texttt{VS} (ở hàng dưới).
+
+Trên module Pmod VGA, mỗi kênh màu đi qua mạng điện trở trọng số nhị phân ($510\,\Omega$, $1\text{ k}\Omega$, $2\text{ k}\Omega$, $4\text{ k}\Omega$) kết hợp trở kháng tải $75\,\Omega$ tạo thành mạch chuyển đổi số sang tương tự (DAC) 4-bit, cho $16$ mức điện áp tuyến tính trên mỗi kênh (tổng cộng $16^3 = 4\,096$ màu RGB444):
+\begin{equation}
+    V_{\text{color}} \approx 0{,}7 \times \frac{D_3 \cdot 8 + D_2 \cdot 4 + D_1 \cdot 2 + D_0 \cdot 1}{15} \quad (\text{V}) \label{eq:dac} \eqentry{Điện áp tương tự ngõ ra mạch DAC 4-bit Pmod VGA}
+\end{equation}
+Theo công thức~\eqref{eq:dac}, nếu chỉ nối duy nhất bit trọng số cao nhất $D_3$ (bỏ trống $D_2..D_0$), điện áp cực đại chỉ đạt $0{,}7 \times 8/15 \approx 0{,}37\text{ V}$ ($53\%$ độ sáng). Khi điều khiển đầy đủ cả 4 bit mỗi kênh (\texttt{"1111"} cho mức sáng $15/15$ và \texttt{"0000"} cho mức tối $0/15$), điện áp đầu ra đạt trọn vẹn $0{,}7\text{ V}$ giúp màu sắc hiển thị rực rỡ và sắc nét $100\%$.
+
+\subsection{Kỹ thuật đồng bộ hóa, Clock Enable và phân tích định thời tĩnh (STA)}
+
+\subsubsection{Xung cho phép Clock Enable và bộ đồng bộ 2-FF}
+Trong thiết kế số trên FPGA, việc dùng Flip-Flop chia tần số rồi nối ngõ ra trực tiếp vào chân \texttt{CLK} của các khối sau sẽ tạo ra một miền xung nhịp phái sinh (derived clock) không đi qua mạng phân phối \texttt{BUFG}, dễ làm tăng độ lệch pha (clock skew) và gây lỗi thời gian giữ (Hold violation). Phương pháp tiêu chuẩn là giữ toàn bộ hệ thống trong một miền xung nhịp duy nhất \texttt{clk100} ($100\text{ MHz}$) và tạo xung cho phép \texttt{pixel\_ce} rộng đúng 1 chu kỳ \texttt{clk100} lặp lại sau mỗi 4 chu kỳ:
+\begin{equation}
+    \texttt{pixel\_ce} =
+    \begin{cases}
+        \texttt{'1'}, & \text{khi } \texttt{div\_count} = 3 \\
+        \texttt{'0'}, & \text{các trường hợp còn lại}
+    \end{cases}
+    \label{eq:ce} \eqentry{Xung cho phép Clock Enable 25 MHz}
+\end{equation}
+Cách thiết kế này triệt tiêu hoàn toàn bài toán giao tiếp khác miền xung nhịp (CDC), bảo đảm tất cả thanh ghi chuyển trạng thái đồng bộ trên cùng một sườn lên xung nhịp.
+
+Đối với các công tắc vật lý (\texttt{SW0}, \texttt{SW1}, \texttt{SW2}), trạng thái thay đổi hoàn toàn bất đồng bộ với xung nhịp $100\text{ MHz}$. Nếu tín hiệu thay đổi đúng cửa sổ $(t_{\text{setup}}, t_{\text{hold}})$ của Flip-Flop lấy mẫu đầu tiên, ngõ ra có thể rơi vào trạng thái bất ổn định (metastability). Mỗi tín hiệu công tắc được đưa qua chuỗi 2 Flip-Flop nối tiếp gắn thuộc tính \texttt{ASYNC\_REG="TRUE"} để Vivado bố trí hai thanh ghi sát nhau trong cùng Slice, tăng thời gian hồi phục $t_r$ và nâng thời gian trung bình giữa hai lần lỗi (MTBF):
+\begin{equation}
+    \text{MTBF} = \frac{e^{t_r / \tau}}{f_{\text{clk}} \cdot f_{\text{data}} \cdot T_0} \label{eq:mtbf} \eqentry{Thời gian trung bình giữa hai lỗi bất ổn định (MTBF)}
+\end{equation}
+trong đó $\tau$ và $T_0$ là các hằng số công nghệ của Flip-Flop Artix-7, $f_{\text{clk}} = 100\text{ MHz}$ và $f_{\text{data}}$ là tần số gạt công tắc (vài Hz). Bên cạnh đó, các tín hiệu đầu ra \texttt{hsync}, \texttt{vsync} và \texttt{rgb\_reg} đều được chốt qua một tầng Flip-Flop ở sườn lên \texttt{clk100} nhằm loại bỏ xung nhiễu cạnh (glitch) từ mạch tổ hợp đồ họa và giữ đồng pha giữa tín hiệu đồng bộ với dữ liệu màu.
+
+\subsubsection{Phân tích định thời tĩnh (STA), Pipeline và tần số cực đại}
+Công cụ Phân tích Định thời Tĩnh (Static Timing Analysis -- STA) trong Vivado~\cite{ug906} kiểm tra đồng thời hai điều kiện nền tảng trên mọi đường truyền giữa hai thanh ghi liên tiếp:
+\begin{equation}
+    \text{WNS} = T_{\text{clk}} - \left(T_{\text{cq}} + T_{\text{comb,max}} + T_{\text{route,max}} + T_{\text{setup}} - T_{\text{skew}} + T_{\text{unc}}\right) \ge 0 \label{eq:wns} \eqentry{Biên độ định thời Setup (WNS)}
+\end{equation}
+\begin{equation}
+    \text{WHS} = \left(T_{\text{cq,min}} + T_{\text{comb,min}} + T_{\text{route,min}}\right) - \left(T_{\text{hold}} + T_{\text{skew}}\right) \ge 0 \label{eq:whs} \eqentry{Biên độ định thời Hold (WHS)}
+\end{equation}
+Khi $\text{WNS} < 0$, mạch vi phạm định thời Setup và không thể vận hành tin cậy ở chu kỳ $T_{\text{clk}}$. Tần số hoạt động cực đại thực tế được tính trực tiếp từ $T_{\text{clk}}$ và $\text{WNS}$:
+\begin{equation}
+    F_{\max} = \frac{1000}{T_{\text{clk}} - \text{WNS}} \quad (\text{MHz}, \text{ với } T_{\text{clk}}, \text{WNS tính bằng ns}) \label{eq:fmax} \eqentry{Tần số hoạt động cực đại của mạch}
+\end{equation}
+
+Hai kỹ thuật tối ưu hóa định thời và tài nguyên được vận dụng trực tiếp trong thiết kế:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Kiến trúc đường ống (Pipeline): Khi chuỗi tổ hợp $T_{\text{comb,max}}$ quá dài, chèn các thanh ghi trung gian để tách phép xử lý thành nhiều nhịp clock liên tiếp. Do trạng thái trò chơi Pong chỉ cần cập nhật ở tần số $60\text{ Hz}$ (mỗi $16{,}8\text{ ms}$), độ trễ 4 chu kỳ ($40\text{ ns}$) hoàn toàn không ảnh hưởng cảm nhận người chơi nhưng giúp giảm sâu độ dài đường tới hạn và tăng mạnh $F_{\max}$.
+    \item Thay phép chia/modulo hằng số bằng thao tác cắt bit: Trong VHDL tổng hợp trên FPGA, phép chia cho số không phải lũy thừa của $2$ (như \texttt{/ 6} hay \texttt{mod 20}) sinh ra mạch chia tổ hợp tiêu tốn hàng trăm LUT và \texttt{CARRY4}. Chuyển sang hệ số lũy thừa của $2$ (chia $8 = 2^3$, modulo $32 = 2^5$) tương ứng thao tác lấy lát bit (bit-slicing) hoàn toàn không tốn LUT.
+\end{itemize}
+
+% ==============================================================================
+% CHUONG 2: PHAN TICH YEU CAU VA THIET KE HE THONG
+% ==============================================================================
+\newchapter{PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG}
+
+Chương này phân tích đầy đủ các yêu cầu chức năng và phi chức năng của trò chơi Pong 2 người, phân bổ tài nguyên ngoại vi trên kit Arty A7-35T, đề xuất kiến trúc phần cứng phân cấp ở mức RTL, thiết kế bố cục đồ họa thời gian thực không cần bộ đệm khung, xây dựng khối xử lý trò chơi theo kiến trúc Pipeline 4 nhịp và mô tả chi tiết đường dữ liệu hiển thị VGA.
+
+\subsection{Phân tích yêu cầu}
+
+\subsubsection{Yêu cầu chức năng}
+Hệ thống trò chơi Pong 2 người cần đáp ứng 10 yêu cầu chức năng cốt lõi được liệt kê tại Bảng~\ref{tab:req_func}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Mã} & \textbf{Mô tả yêu cầu chức năng} \\
+        \hline
+        F1 & Xuất hình ảnh liên tục qua cổng VGA ở độ phân giải $640 \times 480$ tại tần số làm tươi $\approx 60\text{ Hz}$ với tín hiệu đồng bộ \texttt{HSYNC}/\texttt{VSYNC} cực tính âm ổn định. \\
+        \hline
+        F2 & Hiển thị hai thanh đỡ đối xứng bên trái (Người chơi 1) và bên phải (Người chơi 2), quả bóng di chuyển liên tục và vạch chia sân nét đứt ở chính giữa màn hình. \\
+        \hline
+        F3 & Điều khiển độc lập hai thanh đỡ theo chiều dọc bằng hai công tắc gạt vật lý \texttt{SW1} (P1) và \texttt{SW2} (P2): gạt lên (\texttt{'1'}) đi lên, gạt xuống (\texttt{'0'}) đi xuống, tự động kẹp biên trên/dưới. \\
+        \hline
+        F4 & Xử lý phản xạ đàn hồi khi quả bóng chạm mép trên ($y = 0$) và mép dưới ($y = 470$) của màn hình. \\
+        \hline
+        F5 & Phát hiện va chạm chính xác giữa quả bóng với bề mặt thanh đỡ trái và thanh đỡ phải, đảm bảo không xảy ra hiện tượng bóng xuyên qua thanh đỡ hoặc dính kẹt trong thanh đỡ. \\
+        \hline
+        F6 & Cập nhật tỷ số khi bóng lọt qua thanh đỡ một bên: bên đối diện tăng $1$ điểm, quả bóng tự động đặt lại giữa sân $(320, 240)$ và giao bóng về phía người vừa ghi điểm. \\
+        \hline
+        F7 & Hiển thị tỷ số thời gian thực của hai người chơi bằng chữ số kiểu LED 7 đoạn kích thước lớn ở phía trên hai nửa sân với màu sắc phân biệt (đỏ cho P1, xanh lơ cho P2). \\
+        \hline
+        F8 & Kết thúc ván đấu khi một người chơi đạt mốc $5$ điểm: ẩn quả bóng, đóng băng toàn bộ chuyển động và hiển thị khung thông báo chiến thắng \texttt{P1 WIN} hoặc \texttt{P2 WIN} chính giữa màn hình. \\
+        \hline
+        F9 & Hỗ trợ khởi động lại ván đấu bất kỳ lúc nào thông qua công tắc \texttt{SW0} (Reset mức cao), đưa tỷ số về $0\text{ -- }0$, hai thanh đỡ và quả bóng về vị trí ban đầu. \\
+        \hline
+        F10 & Đảm bảo màu sắc hiển thị đạt $100\%$ độ sáng trên DAC 4-bit của Digilent Pmod VGA và không xuất hiện nhiễu cạnh (glitch) hay xé hình (tearing). \\
+        \hline
+    \end{tabularx}
+    \caption{Các yêu cầu chức năng của hệ thống trò chơi Pong 2 người}
+    \label{tab:req_func}
+\end{table}
+
+\subsubsection{Yêu cầu phi chức năng}
+Bên cạnh các tính năng trò chơi, thiết kế cần thỏa mãn các ràng buộc kỹ thuật phần cứng sau:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Thiết kế hoàn toàn bằng VHDL thuần, chạy trên một miền xung nhịp duy nhất $100\text{ MHz}$, không sử dụng khối IP tạo sẵn và không cần bộ vi xử lý nhúng.
+    \item Thỏa mãn hoàn toàn phân tích định thời tĩnh sau đặt và đi dây (Post-Route Timing MET với $\text{WNS} > 0$, $\text{TNS} = 0$, $\text{WHS} > 0$) và không có lỗi hay cảnh báo DRC khi sinh bitstream.
+    \item Tối ưu diện tích phần cứng: kết xuất điểm ảnh trực tiếp theo tọa độ quét (không sử dụng Block RAM hay DSP48E1), tiêu thụ dưới $5\%$ tài nguyên LUT của chip XC7A35T và công suất dưới $100\text{ mW}$.
+    \item Khả năng kiểm chứng toàn diện: có bộ testbench tự động kiểm tra định thời VGA, logic trò chơi và giải mã khung hình $640 \times 480$ trước khi nạp kit thực tế.
+\end{itemize}
+
+\subsection{Phân bổ tài nguyên trên kit Arty A7-35T}
+Hệ thống sử dụng tối giản các tài nguyên ngoại vi sẵn có trên bo mạch Arty A7-35T để người dùng dễ thao tác và đấu nối phần cứng gọn gàng, chi tiết tại Bảng~\ref{tab:kit_alloc}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Tài nguyên kit} & \textbf{Chân FPGA} & \textbf{Chức năng phân bổ trong hệ thống} \\
+        \hline
+        Thạch anh $100\text{ MHz}$ & \texttt{E3} & Nguồn xung nhịp chính \texttt{clk100} cho toàn bộ hệ thống \\
+        \hline
+        Công tắc \texttt{SW0} & \texttt{A8} & Tín hiệu \texttt{reset} (tích cực mức cao) đặt lại ván chơi mới \\
+        \hline
+        Công tắc \texttt{SW1} & \texttt{C11} & Điều khiển thanh đỡ Người chơi 1 (\texttt{'1'}: lên, \texttt{'0'}: xuống) \\
+        \hline
+        Công tắc \texttt{SW2} & \texttt{C10} & Điều khiển thanh đỡ Người chơi 2 (\texttt{'1'}: lên, \texttt{'0'}: xuống) \\
+        \hline
+        Cổng Pmod \texttt{JB} & \texttt{E15..J15} (8 chân) & Nối đầu \texttt{J1} của Pmod VGA: 4 bit Đỏ (\texttt{vga\_r[3:0]}) và 4 bit Xanh dương (\texttt{vga\_b[3:0]}) \\
+        \hline
+        Cổng Pmod \texttt{JC} & \texttt{U12..V14} (6 chân) & Nối đầu \texttt{J2} của Pmod VGA: 4 bit Xanh lá (\texttt{vga\_g[3:0]}) cùng \texttt{hsync}, \texttt{vsync} \\
+        \hline
+    \end{tabularx}
+    \caption{Phân bổ tài nguyên ngoại vi trên kit Digilent Arty A7-35T}
+    \label{tab:kit_alloc}
+\end{table}
+
+\subsection{Kiến trúc tổng thể và sơ đồ RTL Schematic}
+Hệ thống được tổ chức theo cấu trúc phân cấp gồm một module cấp cao nhất \texttt{pong\_top} quản lý hai module con độc lập là \texttt{VGA\_INST} (\texttt{vga\_controller}) và \texttt{GAME\_INST} (\texttt{pong\_game}), đi kèm bộ đồng bộ 2-FF cho ba công tắc, mạch tạo xung cho phép \texttt{pixel\_ce}, bộ kết xuất đồ họa Pixel Renderer và tầng thanh ghi ngõ ra chống glitch. Bảng~\ref{tab:top_ports} mô tả giao diện đầy đủ 18 chân vào/ra của \texttt{pong\_top}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabularx}{\textwidth}{|>{\ttfamily}p{2.6cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \multicolumn{1}{|c|}{\textbf{Tên cổng}} & \textbf{Chiều} & \textbf{Độ rộng} & \multicolumn{1}{c|}{\textbf{Chức năng}} \\
+        \hline
+        clk100 & \texttt{in} & 1 bit & Xung nhịp hệ thống $100\text{ MHz}$ từ thạch anh chân \texttt{E3} \\
+        \hline
+        reset & \texttt{in} & 1 bit & Tín hiệu reset tích cực mức cao từ công tắc \texttt{SW0} \\
+        \hline
+        sw1 & \texttt{in} & 1 bit & Điều khiển thanh đỡ Người chơi 1 (\texttt{'1'}: Lên, \texttt{'0'}: Xuống) \\
+        \hline
+        sw2 & \texttt{in} & 1 bit & Điều khiển thanh đỡ Người chơi 2 (\texttt{'1'}: Lên, \texttt{'0'}: Xuống) \\
+        \hline
+        vga\_r[3:0] & \texttt{out} & 4 bit & Kênh màu Đỏ 4-bit xuất ra Digilent Pmod VGA (cổng \texttt{JB}) \\
+        \hline
+        vga\_g[3:0] & \texttt{out} & 4 bit & Kênh màu Xanh lá 4-bit xuất ra Digilent Pmod VGA (cổng \texttt{JC}) \\
+        \hline
+        vga\_b[3:0] & \texttt{out} & 4 bit & Kênh màu Xanh dương 4-bit xuất ra Digilent Pmod VGA (cổng \texttt{JB}) \\
+        \hline
+        hsync & \texttt{out} & 1 bit & Xung đồng bộ ngang VGA (tích cực mức thấp) \\
+        \hline
+        vsync & \texttt{out} & 1 bit & Xung đồng bộ dọc VGA (tích cực mức thấp) \\
+        \hline
+    \end{tabularx}
+    \caption{Mô tả giao diện cổng vào/ra của module cấp cao nhất \texttt{pong\_top}}
+    \label{tab:top_ports}
+\end{table}
+
+Hình~\ref{fig:schematic} trình bày sơ đồ Schematic mức RTL trích xuất trực tiếp từ công cụ Elaborated Design trên Vivado 2025.2, thể hiện rõ luồng dữ liệu phần cứng của toàn hệ thống:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Bên trái: Ngõ vào \texttt{reset} đi qua hai tầng đồng bộ \texttt{reset\_sync1\_reg} $\rightarrow$ \texttt{reset\_sync2\_reg}; bộ đếm \texttt{div\_count\_reg[1:0]} cộng $1$ qua khối \texttt{RTL\_ADD} để giải mã \texttt{pixel\_ce\_i}; hai ngõ vào \texttt{sw1}, \texttt{sw2} lần lượt qua cặp Flip-Flop \texttt{sw1\_sync1/2\_reg} và \texttt{sw2\_sync1/2\_reg}.
+    \item Khu vực trung tâm: Khối \texttt{VGA\_INST} (\texttt{vga\_controller}) nhận \texttt{pixel\_ce} để tạo ra \texttt{frame\_tick}, \texttt{pixel\_x[9:0]}, \texttt{pixel\_y[9:0]}, \texttt{video\_on}, \texttt{hsync}, \texttt{vsync}. Xung \texttt{frame\_tick} kích hoạt khối \texttt{GAME\_INST} (\texttt{pong\_game}) cập nhật tọa độ bóng, thanh đỡ, tỷ số và trạng thái thắng.
+    \item Bên phải: Các khối so sánh tọa độ (\texttt{RTL\_LT}, \texttt{RTL\_GEQ}, \texttt{RTL\_SUB}) và bảng tra ký tự (\texttt{RTL\_ROM}) thuộc Pixel Renderer tổng hợp giá trị màu 3-bit, nhân bản lên 12-bit RGB444 và chốt đồng bộ qua thanh ghi đầu ra cùng \texttt{hsync}/\texttt{vsync}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/vivado_schematic.png}
+    \caption{Sơ đồ Schematic mức RTL (Elaborated Design) của hệ thống \texttt{pong\_top} trên Vivado 2025.2}
+    \label{fig:schematic}
+\end{figure}
+
+\subsection{Thiết kế màn hình và đồ họa}
+
+\subsubsection{Bố cục mặt sân \texorpdfstring{640$\times$480}{640x480}}
+Mặt sân trò chơi sử dụng toàn bộ vùng hiển thị $640 \times 480\text{ px}$ với gốc tọa độ $(0, 0)$ tại góc trên bên trái, trục $x$ hướng sang phải ($0..639$) và trục $y$ hướng xuống dưới ($0..479$). Các đối tượng đồ họa được bố trí cân đối trên màn hình:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Hai thanh đỡ (Paddle): Kích thước $W_p \times H_p = 10 \times 70\text{ px}$; thanh đỡ Người chơi 1 đặt cố định tại $x \in [30, 39]$, thanh đỡ Người chơi 2 đặt tại $x \in [600, 609]$. Khi khởi động, cả hai thanh đỡ nằm chính giữa theo chiều dọc ($y = 205$).
+    \item Quả bóng (Ball): Hình vuông kích thước $S_b \times S_b = 10 \times 10\text{ px}$, khởi tạo ở tâm sân $(320, 240)$ và tự động ẩn khi trận đấu kết thúc.
+    \item Vạch chia sân giữa: Đường thẳng đứng rộng $2\text{ px}$ tại $x \in [319, 320]$, chạy suốt chiều cao màn hình theo dạng nét đứt đều nhau ($16\text{ px}$ sáng, $16\text{ px}$ tối).
+    \item Khu vực tỷ số: Hai chữ số kiểu LED 7 đoạn kích thước $24 \times 40\text{ px}$ đặt đối xứng hai bên vạch giữa tại tọa độ $(250, 20)$ cho Người chơi 1 và $(366, 20)$ cho Người chơi 2.
+    \item Hộp thông báo chiến thắng: Khi có người đạt $5$ điểm, vẽ khung chữ nhật chính giữa màn hình tại $x \in [176, 464)$, $y \in [196, 284)$ (kích thước $288 \times 88\text{ px}$) gồm viền vàng dày $4\text{ px}$, nền đen che hoàn toàn vạch giữa sân và dòng chữ \texttt{P1 WIN} hoặc \texttt{P2 WIN}.
+\end{itemize}
+
+\subsubsection{Bảng màu và thứ tự lớp vẽ}
+Tại mỗi điểm ảnh nằm trong vùng hiển thị (\texttt{video\_on = '1'}), bộ Pixel Renderer đánh giá theo cấu trúc ưu tiên 6 lớp từ cao xuống thấp để tránh chồng lấn hiển thị. Mã màu nội bộ 3-bit \texttt{rgb\_comb} được ánh xạ tuyến tính sang 12-bit RGB444 (\texttt{\{R,G,B\}} thập lục phân) bằng cách nhân bản mỗi bit ra đủ 4 bit ngõ ra như tổng hợp tại Bảng~\ref{tab:colors}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Thứ tự} & \textbf{Đối tượng hiển thị} & \textbf{Mã 3-bit} & \textbf{Mã RGB444} & \textbf{Màu sắc quan sát trên màn hình} \\
+        \hline
+        Lớp 1a & Viền khung chiến thắng & \texttt{"110"} & \texttt{0xFF0} & Vàng sáng (dày $4\text{ px}$) \\
+        \hline
+        Lớp 1b & Chữ \texttt{P1 WIN} / \texttt{P2 WIN} & \texttt{"100"} / \texttt{"011"} & \texttt{0xF00} / \texttt{0x0FF} & Đỏ (P1 thắng) / Xanh lơ (P2 thắng) \\
+        \hline
+        Lớp 1c & Nền bên trong hộp thắng & \texttt{"000"} & \texttt{0x000} & Đen (che vạch giữa sân phía sau) \\
+        \hline
+        Lớp 2 & Hai thanh đỡ (P1, P2) & \texttt{"111"} & \texttt{0xFFF} & Trắng tinh khiết \\
+        \hline
+        Lớp 3 & Quả bóng (khi đang chơi) & \texttt{"111"} & \texttt{0xFFF} & Trắng tinh khiết \\
+        \hline
+        Lớp 4 & Chữ số tỷ số P1 & \texttt{"100"} & \texttt{0xF00} & Đỏ tươi \\
+        \hline
+        Lớp 5 & Chữ số tỷ số P2 & \texttt{"011"} & \texttt{0x0FF} & Xanh lơ (Cyan) \\
+        \hline
+        Lớp 6 & Vạch chia sân giữa & \texttt{"010"} & \texttt{0x0F0} & Xanh lá nét đứt \\
+        \hline
+        Nền & Nền sân / Blanking & \texttt{"000"} & \texttt{0x000} & Đen tuyệt đối ($0\text{ V}$) \\
+        \hline
+    \end{tabularx}
+    \caption{Thứ tự lớp vẽ và bảng màu RGB444 của hệ thống}
+    \label{tab:colors}
+\end{table}
+
+\subsubsection{Hiển thị chữ số 7 đoạn và font bitmap \texorpdfstring{5$\times$7}{5x7}}
+Để không cần sử dụng Block RAM làm bộ đệm ảnh, toàn bộ ký tự và chữ số được kết xuất tổ hợp trực tiếp theo tọa độ quét hiện tại:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Chữ số tỷ số 7 đoạn (\texttt{in\_score\_digit}): Hộp chữ số $24 \times 40\text{ px}$ được chia thành 7 vùng hình chữ nhật tương ứng 7 thanh \texttt{a..g} có nét dày $4\text{ px}$. Tùy theo giá trị điểm từ $0$ đến $5$, hàm trả về \texttt{true} nếu tọa độ cục bộ $(dx, dy)$ nằm trong các thanh được bật theo Bảng~\ref{tab:seg7}.
+    \item Font bitmap $5 \times 7$ cho thông báo chiến thắng (\texttt{in\_glyph}): Sáu ký tự \texttt{P, 1, 2, W, I, N} được lưu dưới dạng hằng mảng bit \texttt{glyph\_t} ($7$ hàng $\times$ $5$ cột). Thay vì phóng đại $6$ lần bằng phép chia tổ hợp \texttt{(px - ox) / 6} rất tốn LUT, thiết kế phóng đại $8$ lần (mỗi ký tự có kích thước $40 \times 56\text{ px}$) bằng thao tác cắt 3 bit \texttt{dx(5 downto 3)} và \texttt{dy(5 downto 3)} (tương đương phép chia cho $8 = 2^3$ với chi phí $0$ LUT). Tương tự, nét đứt của vạch chia sân sử dụng trực tiếp bit \texttt{pixel\_y(4) = '0'} ($16\text{ px}$ bật, $16\text{ px}$ tắt) thay cho phép toán \texttt{y mod 20}.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.16}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Điểm} & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{d} & \textbf{e} & \textbf{f} & \textbf{g} & \textbf{Vị trí hiển thị} \\
+        \hline
+        0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & \multirow{6}{=}{P1: $(250, 20)$, màu đỏ \texttt{0xF00}\\P2: $(366, 20)$, xanh lơ \texttt{0x0FF}\\Kích thước: $24 \times 40\text{ px}$, nét $4\text{ px}$} \\
+        \cline{1-8}
+        1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & \\
+        \cline{1-8}
+        2 & 1 & 1 & 0 & 1 & 1 & 0 & 1 & \\
+        \cline{1-8}
+        3 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & \\
+        \cline{1-8}
+        4 & 0 & 1 & 1 & 0 & 0 & 1 & 1 & \\
+        \cline{1-8}
+        5 & 1 & 0 & 1 & 1 & 0 & 1 & 1 & \\
+        \hline
+    \end{tabularx}
+    \caption{Bảng giải mã 7 đoạn đồ họa cho chữ số tỷ số $0..5$ trong hàm \texttt{in\_score\_digit}}
+    \label{tab:seg7}
+\end{table}
+
+\subsection{Thiết kế khối xử lý trò chơi Pipeline 4 nhịp}
+
+\subsubsection{Hệ tọa độ, vận tốc và điều kiện chống xuyên thanh đỡ}
+Trạng thái động học của trò chơi được cập nhật mỗi lần nhận xung \texttt{frame\_tick} ($\approx 59{,}52\text{ Hz}$). Các thông số vận tốc được lựa chọn vừa tầm quan sát và phản xạ của hai người chơi:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Thanh đỡ dịch chuyển $v_p = 5\text{ px/frame} \approx 298\text{ px/s}$ trong dải giới hạn $y_p \in [0, 410]$ (vì $410 + 70 = 480$).
+    \item Quả bóng dịch chuyển với bước nhảy $v_x = \pm 4\text{ px/frame}$, $v_y = \pm 4\text{ px/frame}$ ($\approx 238\text{ px/s}$ theo mỗi trục).
+    \item Điều kiện chống xuyên thanh đỡ (Anti-Tunneling): Do $|v_x| = 4\text{ px} < W_p = 10\text{ px}$, bóng không thể nhảy vượt qua bề dày thanh đỡ trong một khung hình. Điều kiện va chạm với thanh đỡ trái (khi bóng đang bay sang trái, \texttt{ball\_dx\_right = '0'}) và thanh đỡ phải (khi \texttt{ball\_dx\_right = '1'}) lần lượt là:
+\end{itemize}
+\begin{equation}
+    \text{Hit}_L \iff (\texttt{ball\_dx\_right}=\texttt{'0'}) \land (30 \le nx \le 40) \land (y_{p1} - 10 \le ny \le y_{p1} + 70) \label{eq:hitL} \eqentry{Điều kiện va chạm bóng với thanh đỡ trái}
+\end{equation}
+\begin{equation}
+    \text{Hit}_R \iff (\texttt{ball\_dx\_right}=\texttt{'1'}) \land (590 \le nx \le 610) \land (y_{p2} - 10 \le ny \le y_{p2} + 70) \label{eq:hitR} \eqentry{Điều kiện va chạm bóng với thanh đỡ phải}
+\end{equation}
+Ngay khi thỏa mãn~\eqref{eq:hitL} hoặc~\eqref{eq:hitR}, hướng ngang \texttt{ball\_dx\_right} đảo chiều và tọa độ ngang $nx$ được đẩy ra sát mép ngoài thanh đỡ ($41$ hoặc $589$) để ngăn hiện tượng bóng dao động kẹt bên trong thanh đỡ ở các khung kế tiếp. Nếu $nx < 0$, Người chơi 2 được cộng $1$ điểm; nếu $nx > 630$, Người chơi 1 được cộng $1$ điểm; bóng quay về $(320, 240)$ và giao về phía người vừa ghi điểm. Khi một bên đạt \texttt{MAX\_SCORE = 5}, tín hiệu \texttt{winner} chốt sang \texttt{"01"} (P1 thắng) hoặc \texttt{"10"} (P2 thắng) và đóng băng trò chơi đến khi có tín hiệu \texttt{reset}.
+
+\subsubsection{Phân chia 4 nhịp Pipeline cắt đường tới hạn}
+Ở thiết kế thử nghiệm ban đầu, toàn bộ phép cộng tọa độ bóng (kiểu \texttt{integer} 32-bit kèm phép nhân \texttt{* 4}), xét phản xạ tường, xét va chạm hai thanh đỡ và xét ghi điểm được dồn trong một chu kỳ clock $10\text{ ns}$. Chuỗi phụ thuộc tuần tự này tạo ra đường tới hạn dài $17$ mức logic, gây vi phạm định thời Setup ($\text{WNS} = -1{,}397\text{ ns}$, $F_{\max} = 87{,}74\text{ MHz} < 100\text{ MHz}$).
+
+Để triệt tiêu hoàn toàn nút thắt này, khối \texttt{pong\_game} được thiết kế lại theo kiến trúc Pipeline 4 nhịp ($40\text{ ns}$ tổng cộng) kích hoạt tuần tự bởi chuỗi cờ dịch \texttt{frame\_tick} $\rightarrow$ \texttt{tick\_s1} $\rightarrow$ \texttt{tick\_s2} $\rightarrow$ \texttt{tick\_s3}. Toàn bộ biến tọa độ được thu hẹp về \texttt{unsigned(9 downto 0)} và \texttt{signed(10 downto 0)} (biểu diễn đủ dải $[-1024, 1023]$ không tràn số) và thay phép nhân \texttt{* 4} bằng cộng/trừ hằng số $4$. Bảng~\ref{tab:pipeline} và Thuật toán~\ref{alg:pong_pipe} trình bày chi tiết từng nhịp xử lý.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|p{2.3cm}|>{\ttfamily}p{2.0cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Giai đoạn} & \multicolumn{1}{c|}{\textbf{Cờ kích hoạt}} & \textbf{Thanh ghi cập nhật} & \textbf{Phép xử lý trong chu kỳ $10\text{ ns}$} \\
+        \hline
+        Nhịp 1 ($t_0$) & frame\_tick & \texttt{paddle1\_y}, \texttt{paddle2\_y}, \texttt{nx\_s1}, \texttt{ny\_s1} & Dịch hai thanh đỡ ($\pm 5\text{ px}$ có chặn biên $[0, 410]$); tính trước tọa độ bóng kế tiếp ($\pm 4\text{ px}$). \\
+        \hline
+        Nhịp 2 ($t_0+10\text{ns}$) & tick\_s1 & \texttt{nx\_s2}, \texttt{ny\_s2}, \texttt{ball\_dy\_down} & Chặn biên dọc $[0, 470]$ và đảo hướng dọc nếu bóng chạm mép trên/dưới; chuyển tiếp \texttt{nx\_s1} sang \texttt{nx\_s2}. \\
+        \hline
+        Nhịp 3 ($t_0+20\text{ns}$) & tick\_s2 & \texttt{nx\_s3}, \texttt{ball\_dx\_right} & Kiểm tra đồng thời va chạm thanh đỡ trái~\eqref{eq:hitL} và phải~\eqref{eq:hitR}, cập nhật hướng ngang và đẩy bóng khỏi mép thanh đỡ. \\
+        \hline
+        Nhịp 4 ($t_0+30\text{ns}$) & tick\_s3 & \texttt{ball\_x}, \texttt{ball\_y}, \texttt{score1/2}, \texttt{winner} & Xét ghi điểm ($nx\_s3 < 0$ hoặc $> 630$), tăng tỷ số, chốt cờ thắng hoặc ghi tọa độ bóng mới. \\
+        \hline
+    \end{tabularx}
+    \caption{Phân chia chi tiết 4 nhịp pipeline trong khối \texttt{pong\_game}}
+    \label{tab:pipeline}
+\end{table}
+
+\begin{algorithm}[H]
+\caption{Cập nhật trạng thái trò chơi Pong theo kiến trúc Pipeline 4 nhịp}
+\label{alg:pong_pipe}
+\begin{algorithmic}[1]
+\Procedure{PongGamePipeline}{$\text{frame\_tick}, \text{sw}_1, \text{sw}_2$}
+    \State $\text{tick}_{s1} \gets \text{frame\_tick}$; \; $\text{tick}_{s2} \gets \text{tick}_{s1}$; \; $\text{tick}_{s3} \gets \text{tick}_{s2}$
+    \If{$\text{frame\_tick} = 1 \land \text{winner} = \text{\texttt{00}}_2$} \Comment{Nhịp 1 ($t_0$)}
+        \State Cập nhật $y_{p1}, y_{p2} \gets \text{clamp}(y_p \mp 5, 0, 410)$ theo $\text{sw}_1, \text{sw}_2$
+        \State $nx_{s1} \gets x_b + (4 \text{ nếu } dx_R = 1 \text{ else } -4)$; \; $ny_{s1} \gets y_b + (4 \text{ nếu } dy_D = 1 \text{ else } -4)$
+    \EndIf
+    \If{$\text{tick}_{s1} = 1 \land \text{winner} = \text{\texttt{00}}_2$} \Comment{Nhịp 2 ($t_0 + 10\text{ ns}$)}
+        \State $nx_{s2} \gets nx_{s1}$
+        \If{$ny_{s1} \le 0$} $ny_{s2} \gets 0$; $dy_D \gets 1$
+        \ElsIf{$ny_{s1} \ge 470$} $ny_{s2} \gets 470$; $dy_D \gets 0$
+        \Else{} $ny_{s2} \gets ny_{s1}$
+        \EndIf
+    \EndIf
+    \If{$\text{tick}_{s2} = 1 \land \text{winner} = \text{\texttt{00}}_2$} \Comment{Nhịp 3 ($t_0 + 20\text{ ns}$)}
+        \If{$\text{Hit}_L(nx_{s2}, ny_{s2}, y_{p1})$} $dx_R \gets 1$; $nx_{s3} \gets 41$
+        \ElsIf{$\text{Hit}_R(nx_{s2}, ny_{s2}, y_{p2})$} $dx_R \gets 0$; $nx_{s3} \gets 589$
+        \Else{} $nx_{s3} \gets nx_{s2}$
+        \EndIf
+    \EndIf
+    \If{$\text{tick}_{s3} = 1 \land \text{winner} = \text{\texttt{00}}_2$} \Comment{Nhịp 4 ($t_0 + 30\text{ ns}$)}
+        \If{$nx_{s3} < 0$} Tăng $\text{score}_2$; nếu $\text{score}_2 = 5$ thì $\text{winner} \gets \text{\texttt{10}}_2$; đặt bóng về $(320, 240)$
+        \ElsIf{$nx_{s3} > 630$} Tăng $\text{score}_1$; nếu $\text{score}_1 = 5$ thì $\text{winner} \gets \text{\texttt{01}}_2$; đặt bóng về $(320, 240)$
+        \Else{} $x_b \gets nx_{s3}$; $y_b \gets ny_{s2}$
+        \EndIf
+    \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Tổng thời gian thực thi cả 4 nhịp pipeline là $40\text{ ns}$ -- vừa đúng thời gian quét 1 điểm ảnh VGA đầu tiên tại góc $(0, 0)$ (nơi nền luôn màu đen) -- nên đảm bảo hoàn toàn không xảy ra xé hình trong suốt quá trình hiển thị khung hình kế tiếp.
+
+\subsection{Thiết kế đường dữ liệu đồng bộ và hiển thị VGA}
+
+\subsubsection{Bộ đếm quét và xung đồng bộ}
+Khối \texttt{vga\_controller} dùng hai bộ đếm 10-bit \texttt{h\_count} ($0..799$) và \texttt{v\_count} ($0..524$) chỉ tăng giá trị khi \texttt{pixel\_ce = '1'}. Các tín hiệu đồng bộ và điều khiển khung hình được giải mã theo bốn biểu thức sau:
+\begin{equation}
+    \texttt{hsync} = \texttt{'0'} \iff 656 \le \texttt{h\_count} < 752 \label{eq:hsync} \eqentry{Điều kiện tạo xung đồng bộ ngang HSYNC}
+\end{equation}
+\begin{equation}
+    \texttt{vsync} = \texttt{'0'} \iff 490 \le \texttt{v\_count} < 492 \label{eq:vsync} \eqentry{Điều kiện tạo xung đồng bộ dọc VSYNC}
+\end{equation}
+\begin{equation}
+    \texttt{video\_on} = \texttt{'1'} \iff (\texttt{h\_count} < 640) \land (\texttt{v\_count} < 480) \label{eq:vidon} \eqentry{Điều kiện xác định vùng hiển thị Video On}
+\end{equation}
+\begin{equation}
+    \texttt{frame\_tick} = \texttt{'1'} \iff (\texttt{pixel\_ce}=\texttt{'1'}) \land (\texttt{h\_count}=799) \land (\texttt{v\_count}=524) \label{eq:ftick} \eqentry{Điều kiện tạo xung nhịp khung hình Frame Tick}
+\end{equation}
+Việc kết hợp thêm điều kiện \texttt{pixel\_ce = '1'} trong~\eqref{eq:ftick} đảm bảo \texttt{frame\_tick} chỉ duy trì mức cao trong đúng 1 chu kỳ \texttt{clk100} ($10\text{ ns}$), tránh việc khối \texttt{pong\_game} bị kích hoạt lặp lại 4 lần trong cùng một chu kỳ điểm ảnh.
+
+\subsubsection{Thuật toán kết xuất màu theo 6 lớp ưu tiên}
+Tại mỗi chu kỳ xung nhịp \texttt{clk100}, bộ Pixel Renderer tính toán giá trị màu tổ hợp \texttt{rgb\_comb} từ tọa độ quét $(\texttt{pixel\_x}, \texttt{pixel\_y})$ và trạng thái trò chơi hiện tại, sau đó chốt đồng bộ vào thanh ghi đầu ra cùng \texttt{hsync\_reg} và \texttt{vsync\_reg} như mô tả ở Thuật toán~\ref{alg:pixel_render}.
+
+\begin{algorithm}[H]
+\caption{Chọn màu RGB444 cho mỗi điểm ảnh trong Pixel Renderer}
+\label{alg:pixel_render}
+\begin{algorithmic}[1]
+\Procedure{RenderPixel}{$px, py, \text{video\_on}, \text{game\_state}$}
+    \State $\text{rgb} \gets \text{\texttt{000}}_2$ \Comment{Mặc định màu đen (nền hoặc khoảng trống Blanking)}
+    \If{$\text{video\_on} = 1$}
+        \If{$\text{winner} \neq \text{\texttt{00}}_2 \land px \in [176, 464) \land py \in [196, 284)$} \Comment{Lớp 1: Hộp chiến thắng}
+            \If{$(px, py)$ nằm trong viền $4\text{ px}$} $\text{rgb} \gets \text{\texttt{110}}_2$ \Comment{Viền vàng}
+            \ElsIf{$(px, py)$ thuộc ký tự \texttt{P1 WIN} hoặc \texttt{P2 WIN}}
+                \State $\text{rgb} \gets \text{\texttt{100}}_2$ nếu $\text{winner}=\text{\texttt{01}}_2$, ngược lại $\text{\texttt{011}}_2$
+            \Else{} $\text{rgb} \gets \text{\texttt{000}}_2$ \Comment{Nền đen che vạch giữa sân}
+            \EndIf
+        \ElsIf{$(px, py)$ thuộc thanh đỡ trái hoặc thanh đỡ phải} \Comment{Lớp 2}
+            \State $\text{rgb} \gets \text{\texttt{111}}_2$
+        \ElsIf{$\text{winner} = \text{\texttt{00}}_2 \land (px, py)$ thuộc vùng quả bóng $10\times 10$} \Comment{Lớp 3}
+            \State $\text{rgb} \gets \text{\texttt{111}}_2$
+        \ElsIf{\Call{InScoreDigit}{$px, py, 250, 20, \text{score}_1$}} \Comment{Lớp 4: Tỷ số P1}
+            \State $\text{rgb} \gets \text{\texttt{100}}_2$
+        \ElsIf{\Call{InScoreDigit}{$px, py, 366, 20, \text{score}_2$}} \Comment{Lớp 5: Tỷ số P2}
+            \State $\text{rgb} \gets \text{\texttt{011}}_2$
+        \ElsIf{$px \in [319, 320] \land py[4] = 0$} \Comment{Lớp 6: Vạch chia sân nét đứt}
+            \State $\text{rgb} \gets \text{\texttt{010}}_2$
+        \EndIf
+    \EndIf
+    \State Chốt $\text{rgb\_reg} \gets \text{rgb}$, $\text{hsync\_reg} \gets \text{hsync}$, $\text{vsync\_reg} \gets \text{vsync}$ tại cạnh lên \texttt{clk100}
+    \State Nhân bản từng bit của $\text{rgb\_reg}$ sang 4 bit ngõ ra \texttt{vga\_r[3:0]}, \texttt{vga\_g[3:0]}, \texttt{vga\_b[3:0]}
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+% ==============================================================================
+% CHUONG 3: HIEN THUC HOA THIET KE BANG VHDL VA KET QUA THU NGHIEM
+% ==============================================================================
+\newchapter{HIỆN THỰC HÓA THIẾT KẾ BẰNG VHDL VÀ KẾT QUẢ THỬ NGHIỆM}
+
+Chương này trình bày cấu trúc project Vivado và mã nguồn VHDL hoàn chỉnh của từng module, tệp ràng buộc vật lý XDC, kết quả mô phỏng kiểm chứng bằng bộ testbench trên Vivado Simulator (\texttt{xsim}), phân tích định lượng hiệu quả tối ưu hóa tài nguyên -- định thời -- công suất sau định tuyến, cùng kết quả chạy thực nghiệm trên bo mạch Digilent Arty A7-35T.
+
+\subsection{Cấu trúc project và quy trình thực hiện trong Vivado}
+Project \texttt{Pong2Player} được tổ chức gọn gàng trên AMD Vivado 2025.2 với 6 tệp thiết kế, ràng buộc và kiểm chứng chính như liệt kê ở Bảng~\ref{tab:project_files}. Toàn bộ mã nguồn, project Vivado và video chạy thực tế trên phần cứng được lưu trữ tại kho GitHub \url{https://github.com/BuiKien-3006/Pong2Player}~\cite{repo}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\ttfamily}p{4.1cm}|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \multicolumn{1}{|c|}{\textbf{Tên tệp}} & \textbf{Số dòng} & \multicolumn{1}{c|}{\textbf{Vai trò trong hệ thống}} \\
+        \hline
+        vga\_controller.vhd & $95$ & Module tạo xung đồng bộ VGA $640\times 480\text{ @ }60\text{ Hz}$ và \texttt{frame\_tick} \\
+        \hline
+        pong\_game.vhd & $222$ & Module xử lý chuyển động, va chạm, tỷ số và cờ thắng theo Pipeline 4 nhịp \\
+        \hline
+        pong\_top.vhd & $323$ & Module đỉnh: đồng bộ 2-FF, tạo \texttt{pixel\_ce}, kết nối và Pixel Renderer 6 lớp \\
+        \hline
+        arty\_a7.xdc & $40$ & Tệp ràng buộc 18 chân vật lý, clock $100\text{ MHz}$, \texttt{false\_path} và \texttt{CFGBVS} \\
+        \hline
+        tb\_vga\_controller.vhd & $100$ & Testbench tự động kiểm tra độ rộng \texttt{hsync} ($96\text{ px}$) và chu kỳ khung ($16{,}8\text{ ms}$) \\
+        \hline
+        tb\_pong\_game.vhd & $152$ & Testbench tự động kiểm tra reset, 2 switch, pipeline 4 nhịp, ghi điểm và khóa thắng \\
+        \hline
+    \end{tabularx}
+    \caption{Danh sách các tệp mã nguồn và kiểm chứng của project \texttt{Pong2Player}}
+    \label{tab:project_files}
+\end{table}
+
+Quy trình triển khai trên Vivado 2025.2 tuân thủ chặt chẽ các bước:
+\begin{enumerate}[leftmargin=1.1cm, itemsep=2pt]
+    \item Tạo RTL Project chọn đúng mã chip \texttt{xc7a35ticsg324-1L}, thêm các tệp nguồn VHDL, tệp ràng buộc \texttt{arty\_a7.xdc} và các tệp testbench.
+    \item Chạy mô phỏng hành vi (Run Behavioral Simulation) với \texttt{tb\_vga\_controller} và \texttt{tb\_pong\_game} để xác nhận 100\% câu lệnh kiểm tra \texttt{assert} đều đạt.
+    \item Mở Elaborated Design để kiểm tra sơ đồ RTL Schematic, sau đó chạy Synthesis và Implementation (\texttt{opt\_design} $\rightarrow$ \texttt{place\_design} $\rightarrow$ \texttt{phys\_opt\_design} $\rightarrow$ \texttt{route\_design}).
+    \item Phân tích báo cáo Utilization, Design Timing Summary, Power và DRC; sinh tệp cấu hình \texttt{pong\_top.bit} và nạp xuống kit qua Vivado Hardware Manager.
+\end{enumerate}
+
+\subsection{Module \texttt{vga\_controller}: tạo xung đồng bộ VGA}
+Module \texttt{vga\_controller} hiện thực hai bộ đếm 10-bit \texttt{h\_count} và \texttt{v\_count} hoạt động đồng bộ theo cạnh lên của \texttt{clk} với xung cho phép \texttt{pixel\_ce}. Khi \texttt{reset = '1'}, cả hai bộ đếm đều được đặt về $0$ đồng bộ. Các tín hiệu \texttt{hsync}, \texttt{vsync}, \texttt{video\_on}, \texttt{pixel\_x}, \texttt{pixel\_y} và \texttt{frame\_tick} được xuất ra trực tiếp từ giá trị hai bộ đếm theo các công thức~\eqref{eq:hsync}--\eqref{eq:ftick}.
+
+\lstinputlisting[style=vhdlstyle, caption={Mã nguồn đầy đủ khối đồng bộ VGA (\texttt{vga\_controller.vhd})}]{code/vga_controller.vhd}
+
+\subsection{Module \texttt{pong\_game}: xử lý trò chơi Pipeline 4 nhịp}
+Module \texttt{pong\_game} hiện thực đầy đủ Thuật toán~\ref{alg:pong_pipe} bằng các kiểu số học hẹp \texttt{unsigned(9 downto 0)} và \texttt{signed(10 downto 0)}. Bốn tầng xử lý được phân tách rõ bằng các thanh ghi trung gian \texttt{nx\_s1..nx\_s3}, \texttt{ny\_s1..ny\_s2} và thanh ghi dịch cờ \texttt{tick\_s1..tick\_s3}, giúp cắt gọn đường tới hạn từ $17$ mức logic xuống còn $7$ mức logic mà vẫn giữ nguyên hành vi vật lý của trò chơi ở tần số $60\text{ Hz}$.
+
+\lstinputlisting[style=vhdlstyle, caption={Mã nguồn đầy đủ khối xử lý trò chơi Pipeline 4 nhịp (\texttt{pong\_game.vhd})}]{code/pong_game.vhd}
+
+\subsection{Module cấp cao nhất \texttt{pong\_top}: đồng bộ, kết nối và Pixel Renderer}
+Module \texttt{pong\_top} kết nối toàn bộ hệ thống trên một miền xung nhịp duy nhất \texttt{clk100}:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Khai báo thuộc tính \texttt{ASYNC\_REG = "TRUE"} cho ba cặp Flip-Flop đồng bộ \texttt{reset\_sync1/2}, \texttt{sw1\_sync1/2} và \texttt{sw2\_sync1/2}.
+    \item Dùng bộ đếm 2-bit \texttt{div\_count} sinh xung \texttt{pixel\_ce\_i} tần số $25\text{ MHz}$.
+    \item Khởi tạo hai thể hiện \texttt{VGA\_INST} và \texttt{GAME\_INST}, kết hợp hàm \texttt{in\_score\_digit} (7 đoạn) và \texttt{in\_glyph} (font bitmap $5 \times 7$ phóng đại $\times 8$ bằng cắt bit) trong khối Pixel Renderer 6 lớp.
+    \item Chốt đồng bộ \texttt{hsync\_reg}, \texttt{vsync\_reg}, \texttt{rgb\_reg} trên cạnh lên \texttt{clk100} và nhân bản từng bit màu ra đủ 4 bit ngõ ra \texttt{vga\_r/g/b[3:0]}.
+\end{itemize}
+
+\lstinputlisting[style=vhdlstyle, caption={Mã nguồn đầy đủ module cấp cao nhất và Pixel Renderer (\texttt{pong\_top.vhd})}]{code/pong_top.vhd}
+
+\subsection{Tệp ràng buộc chân vật lý và định thời XDC}
+Tệp \texttt{arty\_a7.xdc} ánh xạ đầy đủ $18$ cổng của \texttt{pong\_top} vào các chân vật lý chuẩn \texttt{LVCMOS33} trên Arty A7-35T (Bảng~\ref{tab:pinout}), khai báo chu kỳ xung nhịp chính $10{,}000\text{ ns}$ ($100\text{ MHz}$), đặt \texttt{set\_false\_path} cho 3 công tắc đã qua đồng bộ 2-FF và cấu hình điện áp Bank 0 (\texttt{CFGBVS = VCCO}, \texttt{CONFIG\_VOLTAGE = 3.3}) để triệt tiêu cảnh báo DRC.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabularx}{\textwidth}{|>{\ttfamily}p{3.0cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \multicolumn{1}{|c|}{\textbf{Cổng \texttt{pong\_top}}} & \textbf{Chân FPGA (CSG324)} & \textbf{Chuẩn I/O} & \multicolumn{1}{c|}{\textbf{Kết nối trên Arty A7-35T}} \\
+        \hline
+        clk100 & \texttt{E3} & LVCMOS33 & Thạch anh hệ thống $100\text{ MHz}$ \\
+        \hline
+        reset & \texttt{A8} & LVCMOS33 & Công tắc gạt \texttt{SW0} (Reset) \\
+        \hline
+        sw1 & \texttt{C11} & LVCMOS33 & Công tắc gạt \texttt{SW1} (Người chơi 1) \\
+        \hline
+        sw2 & \texttt{C10} & LVCMOS33 & Công tắc gạt \texttt{SW2} (Người chơi 2) \\
+        \hline
+        vga\_r[0..3] & \texttt{E15, E16, D15, C15} & LVCMOS33 & Pmod VGA -- Kênh Đỏ (\texttt{JB0..JB3}) \\
+        \hline
+        vga\_b[0..3] & \texttt{J17, J18, K15, J15} & LVCMOS33 & Pmod VGA -- Kênh Xanh dương (\texttt{JB4..JB7}) \\
+        \hline
+        vga\_g[0..3] & \texttt{U12, V12, V10, V11} & LVCMOS33 & Pmod VGA -- Kênh Xanh lá (\texttt{JC0..JC3}) \\
+        \hline
+        hsync, vsync & \texttt{U14, V14} & LVCMOS33 & Pmod VGA -- Đồng bộ ngang/dọc (\texttt{JC4, JC5}) \\
+        \hline
+    \end{tabularx}
+    \caption{Ánh xạ đầy đủ 18 chân vật lý trên bo mạch Digilent Arty A7-35T}
+    \label{tab:pinout}
+\end{table}
+
+\lstinputlisting[style=xdcstyle, caption={Tệp ràng buộc chân vật lý và định thời (\texttt{arty\_a7.xdc})}]{code/arty_a7.xdc}
+
+\subsection{Mô phỏng kiểm chứng bằng Testbench trên Vivado Simulator}
+Thiết kế được kiểm chứng tự động ở ba cấp độ trên Vivado Simulator (\texttt{xsim}): kiểm chứng khối \texttt{vga\_controller}, kiểm chứng khối \texttt{pong\_game} và mô phỏng giải mã khung hình VGA $640 \times 480$ trực tiếp từ các chân ngõ ra của \texttt{pong\_top}.
+
+\subsubsection{Kiểm chứng khối đồng bộ VGA (\texttt{tb\_vga\_controller})}
+Testbench \texttt{tb\_vga\_controller} cấp xung nhịp $25\text{ MHz}$ ($T = 40\text{ ns}$, \texttt{pixel\_ce = '1'}) để kiểm tra tự động bằng lệnh \texttt{assert}: (1) đếm tổng số chu kỳ \texttt{hsync = '0'} trên dòng ngang đầu tiên bằng đúng $96$ pixel; và (2) chờ đến xung \texttt{frame\_tick = '1'} đầu tiên để xác nhận hoàn thành đúng 1 khung hình ($800 \times 525 \times 40\text{ ns} = 16{,}8\text{ ms}$).
+
+\lstinputlisting[style=vhdlstyle, caption={Testbench kiểm chứng khối đồng bộ VGA (\texttt{tb\_vga\_controller.vhd})}]{code/tb_vga_controller.vhd}
+
+Kết quả đầu ra trên cửa sổ Tcl Console của \texttt{xsim}:
+\begin{lstlisting}[style=consolestyle]
+Note: PASS: HSYNC width = 96 pixels              (Time: 32101 ns)
+Note: PASS: One complete VGA frame               (Time: 16800061 ns)
+Note: VGA TEST COMPLETED
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/sim_vga_wave.png}
+    \caption{Dạng sóng mô phỏng Behavioral Simulation của \texttt{vga\_controller} trên Vivado \texttt{xsim}}
+    \label{fig:sim_vga}
+\end{figure}
+
+Quan sát dạng sóng ở Hình~\ref{fig:sim_vga} trong khoảng $2{,}120\,\mu\text{s} \rightarrow 2{,}950\,\mu\text{s}$: xung \texttt{hsync} tích cực mức thấp đều đặn theo chu kỳ $32\,\mu\text{s}$ ($31{,}25\text{ kHz}$) với độ rộng $3{,}84\,\mu\text{s}$ ($96$ pixel); tín hiệu \texttt{video\_on} bật mức cao trong đúng $640$ pixel ($25{,}6\,\mu\text{s}$) và tắt trong vùng Blanking ($160$ pixel), không bao giờ trùng với xung \texttt{hsync = '0'}; bộ đếm dòng dọc \texttt{pixel\_y[9:0]} tăng tuần tự từng dòng (\texttt{0x042} $\rightarrow$ \texttt{0x05b}) hoàn toàn đồng bộ.
+
+\subsubsection{Kiểm chứng khối logic trò chơi (\texttt{tb\_pong\_game})}
+Testbench \texttt{tb\_pong\_game} cấp xung nhịp $100\text{ MHz}$ ($T = 10\text{ ns}$) và dùng thủ tục \texttt{step\_frame} phát xung \texttt{frame\_tick} rộng $1$ chu kỳ sau đó chờ đủ $4$ nhịp pipeline. Kịch bản kiểm thử tự động kiểm tra 4 pha liên tiếp:
+\begin{enumerate}[leftmargin=1.1cm, itemsep=2pt]
+    \item Pha 1 -- Reset ($0..36\text{ ns}$): Xác nhận tọa độ bóng $(320, 240)$, hai thanh đỡ $(205, 205)$, tỷ số $0\text{ -- }0$ và \texttt{winner = "00"}.
+    \item Pha 2 -- Điều khiển 2 switch và bước dịch bóng ($36..86\text{ ns}$): Đặt \texttt{sw1 = '1'}, \texttt{sw2 = '0'}, gọi 1 khung hình; xác nhận \texttt{paddle1\_y = 200}, \texttt{paddle2\_y = 210} và bóng dịch đến $(324, 244)$.
+    \item Pha 3 -- Va chạm, ghi điểm và xét thắng ($86\text{ ns}..47{,}536\,\mu\text{s}$): Giữ \texttt{sw1 = sw2 = '1'} (hai thanh đỡ kẹp biên trên $y = 0$), chạy liên tiếp cho đến khi P1 ghi đủ $5$ điểm ($0 \rightarrow 1 \rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 5$) và bật cờ \texttt{winner = "01"}.
+    \item Pha 4 -- Khóa trạng thái khi thắng ($47{,}536..47{,}586\,\mu\text{s}$): Tiếp tục cấp xung \texttt{frame\_tick} và xác nhận tọa độ bóng giữ cố định tại $(320, 240)$.
+\end{enumerate}
+
+\lstinputlisting[style=vhdlstyle, caption={Testbench kiểm chứng khối logic trò chơi Pipeline 4 nhịp (\texttt{tb\_pong\_game.vhd})}]{code/tb_pong_game.vhd}
+
+Kết quả đầu ra trên cửa sổ Tcl Console của \texttt{xsim}:
+\begin{lstlisting}[style=consolestyle]
+Note: PASS: Game reset                           (Time: 36 ns)
+Note: PASS: Paddle 1 up, Paddle 2 down, Ball movement (+4,+4)  (Time: 86 ns)
+Note: PASS: Scoring & Winner detection (score1=5, score2=0)    (Time: 47536 ns)
+Note: PASS: Game freezes cleanly on win          (Time: 47586 ns)
+Note: PONG GAME TEST COMPLETED
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/sim_game_wave.png}
+    \caption{Dạng sóng mô phỏng Behavioral Simulation của \texttt{pong\_game} từ $0$ đến $61\,\mu\text{s}$}
+    \label{fig:sim_game}
+\end{figure}
+
+Trên Hình~\ref{fig:sim_game}, \texttt{paddle1\_y} và \texttt{paddle2\_y} kẹp gọn tại biên trên \texttt{0x000} không tràn âm; \texttt{score1[3:0]} tăng đều từ \texttt{0} lên \texttt{5} trong khi \texttt{score2[3:0]} giữ nguyên \texttt{0}. Tại mốc $\approx 47{,}5\,\mu\text{s}$, ngay khi \texttt{score1 = 5}, tín hiệu \texttt{winner[1:0]} chuyển từ \texttt{0} sang \texttt{1} (\texttt{"01"}) và tọa độ bóng \texttt{ball\_x}, \texttt{ball\_y} đứng yên tại \texttt{0x140} ($320$) và \texttt{0x0f0} ($240$).
+
+\subsubsection{Mô phỏng giải mã khung hình VGA \texorpdfstring{640$\times$480}{640x480} trực tiếp từ \texttt{pong\_top}}
+Để kiểm chứng trực quan toàn bộ hệ thống ghép nối (\texttt{vga\_controller} + \texttt{pong\_game} + Pixel Renderer + thanh ghi ngõ ra), một testbench giả lập màn hình VGA được chạy trên \texttt{xsim}. Testbench này chỉ đọc các chân vật lý \texttt{hsync}, \texttt{vsync}, \texttt{vga\_r/g/b[3:0]} của \texttt{pong\_top}, đồng bộ theo cạnh lên của \texttt{vsync} (bỏ qua $33$ dòng Back Porch) và cạnh lên của \texttt{hsync} (bỏ qua $48$ pixel Back Porch) rồi lấy mẫu $640 \times 480$ điểm ảnh ở chính giữa mỗi chu kỳ $40\text{ ns}$ để dựng lại khung hình hoàn chỉnh (Hình~\ref{fig:vga_sim}).
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/vga_frame1_start.png}
+        \caption{Khởi động / Reset ($0\text{ -- }0$)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/vga_frame2_playing.png}
+        \caption{Đang chơi (\texttt{SW1=1, SW2=0})}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/vga_frame3_p1win.png}
+        \caption{P1 thắng $5\text{ -- }2$ (\texttt{P1 WIN})}
+    \end{subfigure}
+    \caption{Các khung hình VGA $640\times 480$ giải mã trực tiếp từ chân ngõ ra của \texttt{pong\_top}}
+    \label{fig:vga_sim}
+\end{figure}
+
+Ba khung hình giải mã xác nhận chính xác hoàn toàn bố cục đồ họa: ở trạng thái khởi động (Hình~\ref{fig:vga_sim}a), hai thanh đỡ trắng, bóng ở tâm sân, tỷ số \texttt{0 -- 0} và vạch chia sân xanh lá nét đứt hiển thị đúng vị trí; khi điều khiển \texttt{SW1 = '1', SW2 = '0'} sau $25$ khung hình (Hình~\ref{fig:vga_sim}b), thanh đỡ trái lên cao, thanh đỡ phải xuống thấp và bóng di chuyển theo quỹ đạo chéo; khi P1 đạt $5$ điểm (Hình~\ref{fig:vga_sim}c), quả bóng ẩn đi và khung thông báo \texttt{P1 WIN} viền vàng nền đen hiện rõ chính giữa màn hình.
+
+\subsection{Phân tích tối ưu tài nguyên, định thời và công suất sau triển khai}
+
+\subsubsection{Phân tích nút thắt ban đầu và kết quả tối ưu tài nguyên (Utilization)}
+Ở phiên bản sơ khai trước tối ưu, thiết kế bộc lộ hai nút thắt lớn sau Implementation: vi phạm Setup Timing nghiêm trọng ($\text{WNS} = -1{,}397\text{ ns}$, $17$ mức logic, $24$ điểm lỗi, $F_{\max} = 87{,}74\text{ MHz} < 100\text{ MHz}$) do dồn toàn bộ phép xử lý bóng và va chạm vào một chu kỳ $10\text{ ns}$, và tiêu thụ tới $1\,363$ Slice LUTs cùng $329$ khối \texttt{CARRY4} do dùng phép chia \texttt{/ 6} trong \texttt{in\_glyph} và \texttt{y mod 20} cho vạch chia sân.
+
+Sau khi áp dụng đồng thời Pipeline 4 nhịp với kiểu dữ liệu hẹp trong \texttt{pong\_game.vhd} và thay chia/modulo bằng cắt bit trong \texttt{pong\_top.vhd}, tài nguyên tiêu thụ giảm mạnh như trình bày tại Bảng~\ref{tab:util_compare} và Hình~\ref{fig:vivado_util}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Tài nguyên (XC7A35T)} & \textbf{Trước tối ưu} & \textbf{Sau tối ưu} & \textbf{Đánh giá thay đổi} \\
+        \hline
+        Slice LUTs (trên $20\,800$) & $1\,363$ ($6{,}55\%$) & $320\;(1{,}54\%)$ & Giảm $76{,}5\%$ (loại bỏ mạch chia) \\
+        \hline
+        CARRY4 & $329$ & $34$ & Giảm $89{,}7\%$ \\
+        \hline
+        Slices (trên $8\,150$) & $467$ ($5{,}73\%$) & $111\;(1{,}36\%)$ & Giảm $76{,}2\%$ diện tích chiếm dụng \\
+        \hline
+        Slice Registers / FF ($41\,600$) & $74$ ($0{,}18\%$) & $144\;(0{,}35\%)$ & $+70$ FF (pipeline 4 nhịp, 2-FF sync, output FF) \\
+        \hline
+        F7 / F8 Muxes & $0 / 0$ & $1 / 0$ & Không đáng kể ($< 0{,}01\%$) \\
+        \hline
+        Bonded IOB (trên $210$) & $9$ ($4{,}29\%$) & $18\;(8{,}57\%)$ & Mở rộng đủ 12-bit màu Pmod VGA \\
+        \hline
+        BRAM / DSP48E1 / MMCM & $0 / 0 / 0$ & $0 / 0 / 0$ & Không dùng bộ nhớ khối hay IP clock \\
+        \hline
+        BUFGCTRL (trên $32$) & $1$ ($3{,}13\%$) & $1\;(3{,}13\%$) & Duy nhất 1 miền xung nhịp $100\text{ MHz}$ \\
+        \hline
+    \end{tabularx}
+    \caption{So sánh tiêu thụ tài nguyên phần cứng trước và sau tối ưu (Post-Place Utilization)}
+    \label{tab:util_compare}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/vivado_utilization.png}
+    \caption{Báo cáo phân bổ tài nguyên (Utilization Hierarchy) trên Vivado 2025.2}
+    \label{fig:vivado_util}
+\end{figure}
+
+Báo cáo phân cấp tại Hình~\ref{fig:vivado_util} cho thấy phân bổ tài nguyên rất gọn nhẹ: khối \texttt{GAME\_INST} sử dụng $189$ LUTs và $102$ Flip-Flop, khối \texttt{VGA\_INST} kết hợp tối ưu liên biên chiếm $148$ LUTs và $20$ Flip-Flop. Toàn bộ hệ thống chỉ chiếm $1{,}54\%$ LUTs và $0{,}35\%$ Flip-Flop của chip Artix-7 35T.
+
+\subsubsection{Kết quả phân tích định thời (Timing), tần số cực đại và công suất}
+Bảng~\ref{tab:timing_compare} đối chiếu các thông số định thời hậu định tuyến (Post-Route Timing Summary) trước và sau khi tối ưu hóa thiết kế.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Thông số Timing ($T_{\text{clk}} = 10{,}000\text{ ns}$)} & \textbf{Trước tối ưu} & \textbf{Sau tối ưu} & \textbf{Ghi chú đánh giá} \\
+        \hline
+        Trạng thái ràng buộc & \textcolor{hvred}{FAILED} & \textcolor{codegreen}{MET (PASS)} & Thỏa mãn hoàn toàn $100\text{ MHz}$ \\
+        \hline
+        Worst Negative Slack (WNS) & $-1{,}397\text{ ns}$ & $+3{,}186\text{ ns}$ & Cải thiện $+4{,}583\text{ ns}$ \\
+        \hline
+        Total Negative Slack (TNS) & $-26{,}820\text{ ns}$ & $0{,}000\text{ ns}$ & $0 / 350$ điểm lỗi Setup \\
+        \hline
+        Worst Hold Slack (WHS) & $+0{,}220\text{ ns}$ & $+0{,}131\text{ ns}$ & $0 / 350$ điểm lỗi Hold \\
+        \hline
+        Worst Pulse Width Slack (WPWS) & $+4{,}500\text{ ns}$ & $+4{,}500\text{ ns}$ & $0 / 145$ điểm lỗi Pulse Width \\
+        \hline
+        Độ sâu đường tới hạn & $17$ mức logic & $7$ mức logic & $2$ \texttt{CARRY4} + $5$ LUT \\
+        \hline
+        Data Path Delay đường tới hạn & $10{,}815\text{ ns}$ & $6{,}768\text{ ns}$ & Logic $2{,}452\text{ ns}$ + Route $4{,}316\text{ ns}$ \\
+        \hline
+        Tần số cực đại $F_{\max}$ & $87{,}74\text{ MHz}$ & $146{,}76\text{ MHz}$ & Tăng $+67{,}3\%$ (dư $46{,}8\text{ MHz}$) \\
+        \hline
+    \end{tabularx}
+    \caption{So sánh kết quả phân tích định thời (Post-Route Timing Summary) trước và sau tối ưu}
+    \label{tab:timing_compare}
+\end{table}
+
+Áp dụng công thức~\eqref{eq:fmax} cho hai phiên bản thiết kế:
+\begin{equation}
+    F_{\max,\text{trước}} = \frac{1000}{10{,}000 - (-1{,}397)} = \frac{1000}{11{,}397} \approx 87{,}74\text{ MHz} < 100\text{ MHz} \label{eq:fmax_before} \eqentry{Tần số cực đại trước tối ưu hóa}
+\end{equation}
+\begin{equation}
+    F_{\max,\text{sau}} = \frac{1000}{10{,}000 - 3{,}186} = \frac{1000}{6{,}814} \approx 146{,}76\text{ MHz} > 100\text{ MHz} \label{eq:fmax_after} \eqentry{Tần số cực đại sau tối ưu hóa}
+\end{equation}
+Đường tới hạn mới sau tối ưu đi từ thanh ghi \texttt{GAME\_INST/ny\_s2\_reg[2]/C} tới thanh ghi \texttt{GAME\_INST/nx\_s3\_reg[2]/D} (Nhịp 3 xét va chạm thanh đỡ) chỉ còn $7$ mức logic ($2$ \texttt{CARRY4}, $3$ \texttt{LUT4}, $1$ \texttt{LUT5}, $1$ \texttt{LUT6}), đạt biên độ an toàn Setup lên tới $+3{,}186\text{ ns}$ như minh họa tại Hình~\ref{fig:vivado_timing}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/vivado_timing.png}
+    \caption{Báo cáo Design Timing Summary sau định tuyến trên Vivado 2025.2}
+    \label{fig:vivado_timing}
+\end{figure}
+
+Về công suất tiêu thụ, báo cáo hậu định tuyến (\texttt{pong\_top\_power\_routed.rpt}) ở nhiệt độ môi trường $25{,}0^\circ\text{C}$ ghi nhận tổng công suất trên chip chỉ đạt $0{,}065\text{ W}$ ($65\text{ mW}$), gồm công suất tĩnh $0{,}062\text{ W}$ và công suất động chỉ $0{,}003\text{ W}$ (Clock $1\text{ mW}$, I/O $1\text{ mW}$, Slice Logic và tín hiệu $< 1\text{ mW}$). Nhiệt độ tiếp giáp ước tính là $25{,}3^\circ\text{C}$, đảm bảo vận hành mát và ổn định lâu dài.
+
+\subsubsection{Kiểm tra quy tắc thiết kế (DRC) và các vấn đề kỹ thuật đã khắc phục}
+Báo cáo \texttt{pong\_top\_drc\_routed.rpt} sau lần triển khai cuối ghi nhận $0$ lỗi (Errors) và $0$ cảnh báo (Warnings), sinh tệp \texttt{pong\_top.bit} thành công. Bảng~\ref{tab:issues} tổng hợp toàn bộ các vấn đề kỹ thuật đã phát hiện và khắc phục triệt để trong quá trình xây dựng hệ thống.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{Vấn đề phát hiện} & \textbf{Nguyên nhân gốc rễ} & \textbf{Biện pháp khắc phục} \\
+        \hline
+        Lỗi Setup Timing (\texttt{WNS = -1,397 ns}, $17$ cảnh báo \texttt{TIMING-16}) & Dồn phép nhân \texttt{* 4}, va chạm biên, va chạm 2 thanh đỡ và tính điểm trong cùng $1$ chu kỳ $10\text{ ns}$ ($17$ mức logic). & Tách \texttt{pong\_game.vhd} thành pipeline $4$ nhịp, dùng \texttt{unsigned/signed} hẹp $\rightarrow$ \texttt{WNS = +3,186 ns}, $0$ cảnh báo \texttt{TIMING-16}. \\
+        \hline
+        Tốn $1\,363$ Slice LUTs và $329$ \texttt{CARRY4} & Phép chia \texttt{/ 6} trong \texttt{in\_glyph} và \texttt{y mod 20} cho vạch giữa sân sinh bộ chia tổ hợp lớn. & Đổi phóng chữ sang $\times 8$ dùng cắt bit \texttt{dx(5 downto 3)} và vạch đứt dùng bit \texttt{pixel\_y(4)} $\rightarrow$ giảm còn $320$ LUTs. \\
+        \hline
+        Testbench \texttt{tb\_pong\_game} lỗi biên dịch & Sử dụng tên cổng cũ (\texttt{btn\_up/down/left/right}), thiếu \texttt{winner\_out} và chưa khớp trễ pipeline. & Cập nhật cổng \texttt{sw1}, \texttt{sw2}, \texttt{winner\_out}, bổ sung thủ tục \texttt{step\_frame} chờ 4 nhịp và bật lại trong \texttt{.xpr}. \\
+        \hline
+        Màu VGA mờ tối ($\sim 53\%$ độ sáng) & Tệp XDC ban đầu chỉ lái 1 bit MSB (\texttt{R3, G3, B3}) trên mạch DAC 4-bit của Pmod VGA. & Mở rộng ngõ ra đủ 4 bit/kênh (\texttt{vga\_r/g/b[3:0]}) gán đầy đủ 12 chân trên \texttt{JB} \& \texttt{JC}. \\
+        \hline
+        Cảnh báo DRC \texttt{CFGBVS-1} khi sinh bitstream & Thiếu thuộc tính điện áp cấu hình Bank 0 trong \texttt{arty\_a7.xdc}. & Bổ sung \texttt{CFGBVS VCCO} và \texttt{CONFIG\_VOLTAGE 3.3} $\rightarrow$ đạt $0$ cảnh báo DRC. \\
+        \hline
+    \end{tabularx}
+    \caption{Tổng hợp các vấn đề kỹ thuật gặp phải và giải pháp khắc phục}
+    \label{tab:issues}
+\end{table}
+
+\subsection{Kết quả thử nghiệm trên kit Arty A7-35T}
+Quy trình thử nghiệm thực tế được thực hiện bằng cách cắm module Digilent Pmod VGA vào đồng thời hai cổng \texttt{JB} và \texttt{JC} trên bo mạch Digilent Arty A7-35T, nối cáp VGA tới màn hình LCD (HP) và nạp tệp cấu hình \texttt{pong\_top.bit} qua cổng micro-USB bằng Vivado Hardware Manager. Do tệp \texttt{.bit} là ảnh cấu hình nhị phân trực tiếp cho chip \texttt{xc7a35ticsg324-1L}, quá trình nạp tương thích độc lập phiên bản Vivado (đã kiểm chứng nạp thành công trên Vivado 2024.1 từ bitstream biên dịch bởi Vivado 2025.2).
+
+Bảng~\ref{tab:hw_test} tổng hợp kết quả kiểm thử 6 kịch bản chức năng trên phần cứng thực tế và Hình~\ref{fig:real_hw} ghi lại trực tiếp hai khoảnh khắc hiển thị trên màn hình VGA trong trận đấu thật giữa hai người chơi.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{0.9cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{7.6cm}|>{\centering\arraybackslash}p{1.6cm}|}
+        \hline
+        \rowcolor{tblhead}
+        \textbf{TT} & \textbf{Thao tác trên kit} & \textbf{Kết quả quan sát thực tế trên màn hình VGA} & \textbf{Đánh giá} \\
+        \hline
+        1 & Nạp \texttt{pong\_top.bit} và gạt \texttt{SW0 = 1} $\rightarrow$ \texttt{0} & Màn hình tự nhận chuẩn $640\times 480\text{ @ }60\text{ Hz}$; tỷ số \texttt{0 -- 0}, 2 thanh đỡ và bóng về giữa sân. & \textcolor{codegreen}{Đạt} \\
+        \hline
+        2 & Gạt \texttt{SW1} lên (\texttt{1}) / xuống (\texttt{0}) & Thanh đỡ bên trái di chuyển mượt lên/xuống và dừng gọn khi chạm mép trên/dưới. & \textcolor{codegreen}{Đạt} \\
+        \hline
+        3 & Gạt \texttt{SW2} lên (\texttt{1}) / xuống (\texttt{0}) & Thanh đỡ bên phải di chuyển độc lập, phản hồi tức thời theo thao tác gạt. & \textcolor{codegreen}{Đạt} \\
+        \hline
+        4 & Đón bóng bằng 2 thanh đỡ và để bóng chạm mép trên/dưới & Bóng nảy đổi chiều chính xác tại biên trên/dưới và bề mặt cả hai thanh đỡ, không xuyên thanh đỡ. & \textcolor{codegreen}{Đạt} \\
+        \hline
+        5 & Để bóng lọt qua thanh đỡ trái hoặc phải & Tỷ số 7 đoạn tăng chính xác theo chuỗi $0\text{--}0 \rightarrow 0\text{--}1 \rightarrow \dots \rightarrow 4\text{--}2 \rightarrow 5\text{--}2$, bóng reset về tâm sân. & \textcolor{codegreen}{Đạt} \\
+        \hline
+        6 & Một bên đạt đủ $5$ điểm (tỷ số $5\text{ -- }2$) & Bóng ẩn đi, hiển thị rõ bảng \texttt{P1 WIN} viền vàng chữ đỏ ở giữa sân; gạt \texttt{SW0} bắt đầu ván mới. & \textcolor{codegreen}{Đạt} \\
+        \hline
+    \end{tabularx}
+    \caption{Các kịch bản kiểm thử chức năng và kết quả ghi nhận trên kit Arty A7-35T}
+    \label{tab:hw_test}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.485\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/real_playing.png}
+        \caption{Đang thi đấu thực tế (tỷ số $3\text{ -- }2$)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.485\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/real_win.png}
+        \caption{Kết thúc trận đấu ($5\text{ -- }2$, hiện \texttt{P1 WIN})}
+    \end{subfigure}
+    \caption{Hình ảnh hiển thị thực tế của trò chơi Pong 2 người trên màn hình VGA từ kit Arty A7-35T}
+    \label{fig:real_hw}
+\end{figure}
+
+Đối chiếu trực tiếp Hình~\ref{fig:vga_sim} (khung hình giải mã từ mô phỏng \texttt{xsim}) với Hình~\ref{fig:real_hw} (ảnh chụp thực tế trên màn hình LCD) cho thấy sự trùng khớp hoàn toàn về bố cục hình học, tỷ lệ kích thước và màu sắc:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Tín hiệu đồng bộ \texttt{HSYNC}/\texttt{VSYNC} giữ khung hình đứng yên tuyệt đối, không xuất hiện rung sọc hay trôi màn hình dù tần số làm tươi thực là $59{,}52\text{ Hz}$.
+    \item Độ sáng và độ tương phản màu sắc sắc nét (chữ số đỏ của P1, xanh lơ của P2, vạch giữa sân xanh lá, khung thắng viền vàng, thanh đỡ và bóng trắng tinh khiết), chứng tỏ hiệu quả của việc điều khiển đầy đủ 4 bit/kênh trên DAC Pmod VGA và chốt thanh ghi đầu ra.
+    \item Tốc độ bóng ($\approx 238\text{ px/s}$) và tốc độ thanh đỡ ($\approx 298\text{ px/s}$) cân đối, chuyển động mượt mà không giật khung.
+\end{itemize}
+
+\subsection{Đánh giá chung}
+
+\subsubsection{Ưu điểm}
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Thiết kế hoàn toàn bằng VHDL thuần trên một miền xung nhịp duy nhất $100\text{ MHz}$ dùng Clock Enable $25\text{ MHz}$, không dùng lõi IP tạo sẵn, không dùng Block RAM hay DSP48E1.
+    \item Kiến trúc Pipeline 4 nhịp và tối ưu toán tử cắt bit đem lại hiệu năng vượt trội: $F_{\max} = 146{,}76\text{ MHz}$ ($\text{WNS} = +3{,}186\text{ ns}$), chỉ sử dụng $320$ Slice LUTs ($1{,}54\%$), $144$ Flip-Flop ($0{,}35\%$), công suất $65\text{ mW}$ và $0$ lỗi/cảnh báo DRC.
+    \item Quy trình kiểm chứng bài bản từ mô phỏng đơn vị (\texttt{tb\_vga\_controller}, \texttt{tb\_pong\_game}), mô phỏng giải mã khung hình VGA $640 \times 480$ cho đến thực nghiệm ổn định trên kit Arty A7-35T thực tế.
+\end{itemize}
+
+\subsubsection{Hạn chế}
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Cơ chế điều khiển bằng $2$ công tắc gạt (\texttt{SW1}, \texttt{SW2}) khiến hai thanh đỡ luôn di chuyển lên hoặc xuống liên tục (cho tới khi chạm biên), chưa có trạng thái đứng yên giữa sân.
+    \item Sau khi ghi điểm, quả bóng lập tức giao bóng mới ở khung kế tiếp nên người chơi có ít thời gian chuẩn bị; góc bật dọc hiện tại giữ cố định $45^\circ$ (vận tốc ngang và dọc bằng nhau).
+    \item Trò chơi mới dừng ở tỷ số tối đa $5$ điểm và chưa tích hợp hiệu ứng âm thanh khi va chạm hoặc ghi điểm.
+\end{itemize}
+
+\subsection{Hướng phát triển}
+Từ những hạn chế đã phân tích, hệ thống có thể dễ dàng mở rộng trên nền phần cứng hiện có (với hơn $98\%$ tài nguyên LUT còn trống trên Artix-7 35T):
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Nâng cấp điều khiển sang $4$ nút nhấn trên kit Arty A7-35T (\texttt{BTN0..BTN3}: chân \texttt{D9, C9, B9, B8}) kết hợp đồng bộ 2-FF để cho phép dừng thanh đỡ tại bất kỳ vị trí nào trên sân.
+    \item Bổ sung bộ đếm trễ giao bóng khoảng $1\text{ giây}$ ($60$ xung \texttt{frame\_tick}) sau mỗi điểm ghi được; thay đổi vận tốc dọc $v_y$ theo vị trí tiếp xúc trên thanh đỡ (mép trên/giữa/mép dưới) và tăng dần tốc độ bóng theo số lượt đánh trả liên tiếp.
+    \item Mở rộng bảng mã 7 đoạn cho các chữ số $6..9$ để hỗ trợ chế độ thắng $9$ điểm, đồng thời bổ sung một khối phát xung PWM xuất âm thanh ra loa buzzer/Pmod AMP2 khi bóng va chạm tường, va chạm thanh đỡ hoặc kết thúc trận đấu.
+\end{itemize}
+
+% ==============================================================================
+% KET LUAN
+% ==============================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Kết luận}
+\section*{Kết luận}
+
+Đề tài Thiết kế trò chơi Pong 2 người chơi hiển thị qua giao tiếp VGA trên kit Arty A7-35T đã hoàn thành trọn vẹn toàn bộ quy trình thiết kế phần cứng số trên FPGA từ phân tích yêu cầu, xây dựng kiến trúc RTL bằng VHDL thuần, kiểm chứng mô phỏng, tối ưu hóa định thời -- tài nguyên cho tới thử nghiệm thực tế thành công trên phần cứng:
+\begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
+    \item Xây dựng hoàn chỉnh hệ thống thuần VHDL không dùng lõi IP tạo sẵn gồm bộ điều khiển quét VGA $640 \times 480$ tại $60\text{ Hz}$ (\texttt{vga\_controller}), bộ xử lý logic trò chơi theo kiến trúc Pipeline 4 nhịp (\texttt{pong\_game}) và khối đỉnh đồng bộ 2-FF kết hợp bộ kết xuất đồ họa 6 lớp không cần bộ đệm khung (\texttt{pong\_top}).
+    \item Kiểm chứng thành công $100\%$ các tiêu chí trên Vivado Simulator (\texttt{xsim}) thông qua hai testbench tự động (\texttt{tb\_vga\_controller}, \texttt{tb\_pong\_game}) cùng testbench giải mã trực tiếp khung hình VGA $640 \times 480$.
+    \item Giải quyết triệt để nút thắt định thời và diện tích: đưa trạng thái Timing từ FAILED ($\text{WNS} = -1{,}397\text{ ns}$, $F_{\max} = 87{,}74\text{ MHz}$) lên MET ($\text{WNS} = +3{,}186\text{ ns}$, $F_{\max} = 146{,}76\text{ MHz}$, tăng $67{,}3\%$), giảm $76{,}5\%$ lượng Slice LUTs (từ $1\,363$ xuống $320$ LUTs), giảm $89{,}7\%$ số khối \texttt{CARRY4} (từ $329$ xuống $34$), đạt công suất tiêu thụ $65\text{ mW}$ và $0$ lỗi/cảnh báo DRC.
+    \item Nạp chạy ổn định trên kit Digilent Arty A7-35T kết nối module Pmod VGA ra màn hình LCD thực tế; hình ảnh hiển thị sắc nét, đúng màu, điều khiển mượt mà và khớp hoàn toàn với kết quả mô phỏng.
+\end{itemize}
+
+% ==============================================================================
+% TAI LIEU THAM KHAO
+% ==============================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+
+    \bibitem{arty_rm}
+    Digilent Inc., \textit{Arty A7 Reference Manual}, Revision D/E, 2022. Truy cập tại: \url{https://digilent.com/reference/programmable-logic/arty-a7/reference-manual}.
+
+    \bibitem{pmod_vga}
+    Digilent Inc., \textit{Pmod VGA Reference Manual}, Digilent Documentation. Truy cập tại: \url{https://digilent.com/reference/pmod/pmodvga/reference-manual}.
+
+    \bibitem{vesa_dmt}
+    VESA, \textit{VESA and Industry Standards and Guidelines for Computer Display Monitor Timing (DMT)}, Version 1.0, Revision 13, 2013.
+
+    \bibitem{ug474}
+    AMD Xilinx, \textit{7 Series FPGAs Configurable Logic Block User Guide (UG474)}, v1.8, 2016.
+
+    \bibitem{ug906}
+    AMD Xilinx, \textit{Vivado Design Suite User Guide: Design Analysis and Closure Techniques (UG906)}, 2025.
+
+    \bibitem{pong_chu}
+    Pong P. Chu, \textit{FPGA Prototyping by VHDL Examples: Xilinx MicroBlaze MCS SoC}, 2nd Edition, John Wiley \& Sons, 2017.
+
+    \bibitem{repo}
+    Bùi Trung Kiên, \textit{Pong2Player -- VGA Game Pong 2 Người trên Arty A7-35T (VHDL thuần)}, Kho mã nguồn GitHub, 2026. Truy cập tại: \url{https://github.com/BuiKien-3006/Pong2Player}.
+\end{thebibliography}
+
+\end{document}
