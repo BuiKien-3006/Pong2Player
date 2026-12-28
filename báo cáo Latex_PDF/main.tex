@@ -12,7 +12,9 @@
 \setstretch{1.15}
 \setlength{\parindent}{0.75cm}
 \setlength{\parskip}{3.5pt}
-\emergencystretch=1.5em
+\tolerance=1500
+\emergencystretch=4em
+\hfuzz=0.5pt
 
 % --- Toan hoc, hinh anh, bang bieu, tieu de, ma nguon ---
 \usepackage{amsmath, amssymb}
@@ -244,7 +246,7 @@
 Chương này trình bày nền tảng phần cứng, công cụ thiết kế và các kiến thức cơ sở phục vụ cho quá trình xây dựng trò chơi Pong 2 người trên FPGA, bao gồm kit phát triển Digilent Arty A7-35T, ngôn ngữ mô tả phần cứng VHDL trên môi trường AMD Vivado 2025.2, chuẩn hiển thị VGA $640 \times 480$ tại $60\text{ Hz}$ kết hợp module Pmod VGA, cùng các kỹ thuật đồng bộ hóa, Clock Enable và phân tích định thời tĩnh (STA).
 
 \subsection{Kit phát triển Arty A7-35T và FPGA Artix-7}
-Digilent Arty A7-35T~\cite{arty_rm} là bo mạch phát triển sử dụng chip FPGA Xilinx Artix-7 \texttt{xc7a35ticsg324-1L} (Speed grade \texttt{-1L}) thuộc dòng Xilinx 7-Series~\cite{ug474}, chế tạo trên tiến trình $28\text{ nm}$ hướng tới các hệ thống số tốc độ cao và tiêu thụ công suất tĩnh thấp. Bo mạch tích hợp bộ dao động thạch anh $100\text{ MHz}$, các nút nhấn, công tắc gạt, đèn LED, mạch nạp USB-JTAG và bốn cổng mở rộng Pmod.
+Digilent Arty A7-35T~\cite{arty_rm} là bo mạch phát triển sử dụng chip FPGA Artix-7 mã \texttt{xc7a35ticsg324-1L} (Speed grade \texttt{-1L}) thuộc dòng Xilinx 7-Series~\cite{ug474}, chế tạo trên tiến trình $28\text{ nm}$ hướng tới các hệ thống số tốc độ cao và tiêu thụ công suất tĩnh thấp. Bo mạch tích hợp bộ dao động thạch anh $100\text{ MHz}$, các nút nhấn, công tắc gạt, đèn LED, mạch nạp USB-JTAG và bốn cổng mở rộng Pmod.
 
 Đơn vị cấu trúc cơ bản bên trong chip Artix-7 là khối logic khả lập trình CLB (Configurable Logic Block), mỗi CLB gồm 2 Slice (\texttt{SLICEL} và \texttt{SLICEM}). Bên trong mỗi Slice bao gồm:
 \begin{itemize}[leftmargin=1.1cm, itemsep=2pt]
@@ -1024,7 +1026,7 @@ Bảng~\ref{tab:timing_compare} đối chiếu các thông số định thời h
 \begin{equation}
     F_{\max,\text{sau}} = \frac{1000}{10{,}000 - 3{,}186} = \frac{1000}{6{,}814} \approx 146{,}76\text{ MHz} > 100\text{ MHz} \label{eq:fmax_after} \eqentry{Tần số cực đại sau tối ưu hóa}
 \end{equation}
-Đường tới hạn mới sau tối ưu đi từ thanh ghi \texttt{GAME\_INST/ny\_s2\_reg[2]/C} tới thanh ghi \texttt{GAME\_INST/nx\_s3\_reg[2]/D} (Nhịp 3 xét va chạm thanh đỡ) chỉ còn $7$ mức logic ($2$ \texttt{CARRY4}, $3$ \texttt{LUT4}, $1$ \texttt{LUT5}, $1$ \texttt{LUT6}), đạt biên độ an toàn Setup lên tới $+3{,}186\text{ ns}$ như minh họa tại Hình~\ref{fig:vivado_timing}.
+Đường tới hạn mới sau tối ưu đi từ thanh ghi \texttt{GAME\_INST/\allowbreak ny\_s2\_reg[2]/C} tới thanh ghi \texttt{GAME\_INST/\allowbreak nx\_s3\_reg[2]/D} (Nhịp 3 xét va chạm thanh đỡ) chỉ còn $7$ mức logic ($2$ \texttt{CARRY4}, $3$ \texttt{LUT4}, $1$ \texttt{LUT5}, $1$ \texttt{LUT6}), đạt biên độ an toàn Setup lên tới $+3{,}186\text{ ns}$ như minh họa tại Hình~\ref{fig:vivado_timing}.
 
 \begin{figure}[H]
     \centering
@@ -1033,10 +1035,10 @@ Bảng~\ref{tab:timing_compare} đối chiếu các thông số định thời h
     \label{fig:vivado_timing}
 \end{figure}
 
-Về công suất tiêu thụ, báo cáo hậu định tuyến (\texttt{pong\_top\_power\_routed.rpt}) ở nhiệt độ môi trường $25{,}0^\circ\text{C}$ ghi nhận tổng công suất trên chip chỉ đạt $0{,}065\text{ W}$ ($65\text{ mW}$), gồm công suất tĩnh $0{,}062\text{ W}$ và công suất động chỉ $0{,}003\text{ W}$ (Clock $1\text{ mW}$, I/O $1\text{ mW}$, Slice Logic và tín hiệu $< 1\text{ mW}$). Nhiệt độ tiếp giáp ước tính là $25{,}3^\circ\text{C}$, đảm bảo vận hành mát và ổn định lâu dài.
+Về công suất tiêu thụ, báo cáo hậu định tuyến (\texttt{pong\_top\_power\_\allowbreak routed.rpt}) ở nhiệt độ môi trường $25{,}0^\circ\text{C}$ ghi nhận tổng công suất trên chip chỉ đạt $0{,}065\text{ W}$ ($65\text{ mW}$), gồm công suất tĩnh $0{,}062\text{ W}$ và công suất động chỉ $0{,}003\text{ W}$ (Clock $1\text{ mW}$, I/O $1\text{ mW}$, Slice Logic và tín hiệu $< 1\text{ mW}$). Nhiệt độ tiếp giáp ước tính là $25{,}3^\circ\text{C}$, đảm bảo vận hành mát và ổn định lâu dài.
 
 \subsubsection{Kiểm tra quy tắc thiết kế (DRC) và các vấn đề kỹ thuật đã khắc phục}
-Báo cáo \texttt{pong\_top\_drc\_routed.rpt} sau lần triển khai cuối ghi nhận $0$ lỗi (Errors) và $0$ cảnh báo (Warnings), sinh tệp \texttt{pong\_top.bit} thành công. Bảng~\ref{tab:issues} tổng hợp toàn bộ các vấn đề kỹ thuật đã phát hiện và khắc phục triệt để trong quá trình xây dựng hệ thống.
+Báo cáo \texttt{pong\_top\_drc\_\allowbreak routed.rpt} sau lần triển khai cuối ghi nhận $0$ lỗi (Errors) và $0$ cảnh báo (Warnings), sinh tệp \texttt{pong\_top.bit} thành công. Bảng~\ref{tab:issues} tổng hợp toàn bộ các vấn đề kỹ thuật đã phát hiện và khắc phục triệt để trong quá trình xây dựng hệ thống.
 
 \begin{table}[H]
     \centering
@@ -1051,7 +1053,7 @@ Báo cáo \texttt{pong\_top\_drc\_routed.rpt} sau lần triển khai cuối ghi 
         \hline
         Tốn $1\,363$ Slice LUTs và $329$ \texttt{CARRY4} & Phép chia \texttt{/ 6} trong \texttt{in\_glyph} và \texttt{y mod 20} cho vạch giữa sân sinh bộ chia tổ hợp lớn. & Đổi phóng chữ sang $\times 8$ dùng cắt bit \texttt{dx(5 downto 3)} và vạch đứt dùng bit \texttt{pixel\_y(4)} $\rightarrow$ giảm còn $320$ LUTs. \\
         \hline
-        Testbench \texttt{tb\_pong\_game} lỗi biên dịch & Sử dụng tên cổng cũ (\texttt{btn\_up/down/left/right}), thiếu \texttt{winner\_out} và chưa khớp trễ pipeline. & Cập nhật cổng \texttt{sw1}, \texttt{sw2}, \texttt{winner\_out}, bổ sung thủ tục \texttt{step\_frame} chờ 4 nhịp và bật lại trong \texttt{.xpr}. \\
+        Testbench \texttt{tb\_pong\_game} lỗi biên dịch & Sử dụng tên cổng cũ (\texttt{btn\_up/\allowbreak down/\allowbreak left/\allowbreak right}), thiếu \texttt{winner\_out} và chưa khớp trễ pipeline. & Cập nhật cổng \texttt{sw1}, \texttt{sw2}, \texttt{winner\_out}, bổ sung thủ tục \texttt{step\_frame} chờ 4 nhịp và bật lại trong \texttt{.xpr}. \\
         \hline
         Màu VGA mờ tối ($\sim 53\%$ độ sáng) & Tệp XDC ban đầu chỉ lái 1 bit MSB (\texttt{R3, G3, B3}) trên mạch DAC 4-bit của Pmod VGA. & Mở rộng ngõ ra đủ 4 bit/kênh (\texttt{vga\_r/g/b[3:0]}) gán đầy đủ 12 chân trên \texttt{JB} \& \texttt{JC}. \\
         \hline
